@@ -71,5 +71,25 @@
     "homepage": "https://www.ti.com/product/CC2531",
     "software": ["whsniff", "kismet"],
     "note": "Cheap TI CC2531 USB dongle flashed with packet-sniffer firmware, a 2.4 GHz 802.15.4 capture-only radio (no injection). Bridged to Wireshark by whsniff."
+  },
+  {
+    "slug": "z3sec", "name": "Z3sec", "vendor": "IoTsec", "type": "project",
+    "protocols": ["Zigbee"],
+    "status": "mature",
+    "statusNote": "The reference ZigBee Light Link / touchlink pentest framework, but old: last push 2017-12-22. Runs on KillerBee radios or a USRP.",
+    "statusSource": "https://github.com/IoTsec/Z3sec",
+    "statusChecked": "2026-12-22",
+    "note": "A ZigBee security-research framework targeting ZigBee Light Link and Zigbee 3.0 touchlink commissioning (scan, impersonate, reset, and derive the touchlink key), the representative tool for the touchlink-hijack attack class. Unmaintained since 2017; confirm it builds before field use. Authorised testing only.",
+    "repo": "https://github.com/IoTsec/Z3sec"
+  },
+  {
+    "slug": "esp32c6-154-sniffer", "name": "ESP32-C6 802.15.4 Wireshark Sniffer", "vendor": "Grrtzm", "type": "project",
+    "protocols": ["Zigbee", "Thread"],
+    "status": "research",
+    "statusNote": "Small community firmware (last push 2025-12-07); one implementation of Espressif's ESP32-C6/H2/C5 802.15.4-to-Wireshark sniffer method.",
+    "statusSource": "https://github.com/Grrtzm/ESP32C6_Wireshark_802.15.4_Sniffer",
+    "statusChecked": "2026-12-22",
+    "note": "ESP-IDF firmware that turns a ~$10 ESP32-C6 into a live IEEE 802.15.4 sniffer streaming Zigbee/Thread frames into Wireshark with RSSI, LQI and channel, a cheap, widely stocked capture radio alongside the aging CC2531 and the EOL ApiMote.",
+    "repo": "https://github.com/Grrtzm/ESP32C6_Wireshark_802.15.4_Sniffer"
   }
 ]

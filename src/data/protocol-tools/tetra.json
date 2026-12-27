@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "tetra-kit",
+    "name": "tetra-kit",
+    "vendor": "larryth",
+    "type": "software",
+    "protocols": [
+      "TETRA"
+    ],
+    "repo": "https://gitlab.com/larryth/tetra-kit",
+    "homepage": "https://gitlab.com/larryth/tetra-kit",
+    "status": "stale",
+    "statusNote": "GPLv3 project on GitLab; created 2020, last activity 2025-03-18 (no commits in the year since). Still builds and remains a current open TETRA downlink decoder.",
+    "statusSource": "https://gitlab.com/api/v4/projects/larryth%2Ftetra-kit",
+    "statusChecked": "2026-12-24",
+    "note": "A self-contained C++ TETRA downlink decoder and recorder. It takes raw I/Q from an SDR, demodulates the pi/4-DQPSK downlink and decodes the lower MAC, writing decoded frames, SDS short-data and status messages as JSON plus voice as PCM, with no GNU Radio flowgraph to wire up by hand. Decodes clear and signalling content only: it does NOT break TEA Air Interface Encryption, so on a class 3 network the encrypted payload stays opaque without the key. Receive-and-decode only on systems you own or are authorised to test; decoding or divulging third-party traffic can be illegal."
+  },
+  {
+    "slug": "osmo-tetra",
+    "name": "osmo-tetra (tetra-rx)",
+    "vendor": "Osmocom",
+    "type": "software",
+    "protocols": [
+      "TETRA"
+    ],
+    "repo": "https://github.com/osmocom/osmo-tetra",
+    "homepage": "https://osmocom.org/projects/tetra/wiki",
+    "status": "active",
+    "statusSource": "https://github.com/osmocom/osmo-tetra",
+    "statusChecked": "2026-12-24",
+    "note": "The Osmocom TETRA MAC/PHY experimentation code (GitHub mirror of the Osmocom gitea). Its tetra-rx decodes the demodulated TMO downlink lower MAC and logical channels and emits GSMTAP frames that Wireshark's TETRA dissector parses, giving protocol-level visibility of the control channel and signalling. You drive the GNU Radio receiver scripts yourself; it decodes, it does not decrypt AIE. The telive live-monitor chain needs the sq5bpf patched fork osmo-tetra-sq5bpf (https://github.com/sq5bpf/osmo-tetra-sq5bpf), which adds SDS decoding and a UDP pipe to telive, rather than this plain build. Authorised systems only."
+  },
+  {
+    "slug": "telive",
+    "name": "telive",
+    "vendor": "sq5bpf (Jacek Lipkowski)",
+    "type": "software",
+    "protocols": [
+      "TETRA"
+    ],
+    "repo": "https://github.com/sq5bpf/telive",
+    "homepage": "https://github.com/sq5bpf/telive",
+    "status": "mature",
+    "statusNote": "Long-standing GPLv3 TETRA live monitor; last commit 2026-01-24. Stable and still the reference live-monitor front end for the osmo-tetra-sq5bpf chain.",
+    "statusSource": "https://github.com/sq5bpf/telive",
+    "statusChecked": "2026-12-24",
+    "note": "A TETRA live monitor: it consumes the SDS and voice stream from the sq5bpf patched osmo-tetra (osmo-tetra-sq5bpf) and presents a live multi-timeslot display of active calls, radio identities (SSIs) and SDS messages, with ACELP voice decoding and playback. The usual way practitioners watch a single TETRA cell in real time. It plays and decodes only clear traffic, or AIE traffic you can already decrypt on your own system; it does not break TEA. Monitoring or divulging third-party traffic can be illegal, so use own or explicitly authorised systems."
+  }
+]

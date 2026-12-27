@@ -7,7 +7,7 @@ test('layer and protocol id sets', () => {
   assert.ok(PROTOCOL_IDS.includes('BLE'));
   assert.ok(PROTOCOL_IDS.includes('BTC'));
   assert.ok(PROTOCOL_IDS.includes('ZIGBEE'));
-  assert.equal(PROTOCOL_IDS.length, 15);
+  assert.equal(PROTOCOL_IDS.length, 21);
 });
 
 test('parseControlId splits a valid id', () => {

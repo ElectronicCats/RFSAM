@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "op25",
+    "name": "OP25 (boatbod fork)",
+    "vendor": "boatbod (fork of Osmocom OP25)",
+    "type": "software",
+    "protocols": [
+      "P25"
+    ],
+    "repo": "https://github.com/boatbod/op25",
+    "homepage": "https://github.com/boatbod/op25/wiki",
+    "status": "active",
+    "statusSource": "https://github.com/boatbod/op25",
+    "statusChecked": "2026-12-24",
+    "note": "The reference open-source P25 decoder. A GNU Radio based receiver that demodulates C4FM/CQPSK, follows a Phase 1 or Phase 2 trunking control channel, decodes the cleartext control metadata (talkgroups, unit/source IDs, NAC, WACN/System ID) and plays or logs unencrypted voice from an SDR. The boatbod fork is the actively maintained community continuation of the original Osmocom OP25. Decodes cleartext metadata and clear audio only; it does not break DES-OFB or AES-256 encryption. Receive-only; decoding or divulging others' traffic may be unlawful depending on jurisdiction."
+  },
+  {
+    "slug": "sdrtrunk",
+    "name": "SDRTrunk",
+    "vendor": "Dennis Sheirer (DSheirer)",
+    "type": "software",
+    "protocols": [
+      "P25",
+      "DMR"
+    ],
+    "repo": "https://github.com/DSheirer/sdrtrunk",
+    "homepage": "https://dsheirer.github.io/sdrtrunk/",
+    "status": "active",
+    "statusSource": "https://github.com/DSheirer/sdrtrunk",
+    "statusChecked": "2026-12-24",
+    "note": "Cross-platform Java application for decoding, monitoring, recording and streaming trunked mobile radio from SDRs, including P25 Phase 1 and Phase 2 and Motorola SmartNet/SmartZone. Follows the control channel and decodes assigned voice channels across many channels at once, with per-talkgroup aliasing and recording of cleartext metadata and clear audio. Shared with DMR and other land-mobile protocols. Does not defeat DES-OFB or AES-256 encryption; receive-only, subject to local monitoring law."
+  },
+  {
+    "slug": "dsd-fme",
+    "name": "DSD-FME (Digital Speech Decoder, FME fork)",
+    "vendor": "lwvmobile",
+    "type": "software",
+    "protocols": [
+      "P25",
+      "DMR"
+    ],
+    "repo": "https://github.com/lwvmobile/dsd-fme",
+    "homepage": "https://github.com/lwvmobile/dsd-fme/wiki",
+    "status": "active",
+    "statusSource": "https://github.com/lwvmobile/dsd-fme",
+    "statusChecked": "2026-12-24",
+    "note": "Actively maintained fork of Digital Speech Decoder that decodes P25 Phase 1 and Phase 2 (and many other digital voice modes) from FM/discriminator audio, typically fed by rtl_fm from an RTL-SDR. Prints cleartext metadata (NAC, talkgroup, source ID, encryption algorithm and key-ID flags) and decodes clear IMBE/AMBE+2 voice. A single-channel conventional/voice decoder rather than a trunking follower; shared with DMR. Does not decrypt. Receive-only; interception/divulging may be unlawful depending on jurisdiction."
+  },
+  {
+    "slug": "trunk-recorder",
+    "name": "Trunk Recorder",
+    "vendor": "TrunkRecorder project (Luke Berndt / robotastic)",
+    "type": "software",
+    "protocols": [
+      "P25"
+    ],
+    "repo": "https://github.com/robotastic/trunk-recorder",
+    "homepage": "https://trunkrecorder.com/",
+    "status": "active",
+    "statusSource": "https://github.com/robotastic/trunk-recorder",
+    "statusChecked": "2026-12-24",
+    "note": "Records calls from trunked P25 (Phase 1/2) and Motorola SmartNet systems to per-call audio files with metadata, using GNU Radio and one or more SDRs to monitor the control channel and capture every assigned voice channel in parallel. The standard tool for archiving a whole system's clear traffic and feeding call databases. Records rather than decrypts: encrypted calls are captured as encrypted. Receive-only, and recording or divulging others' traffic may be unlawful depending on jurisdiction."
+  }
+]

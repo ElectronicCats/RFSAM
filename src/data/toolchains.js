@@ -27,6 +27,12 @@ import adsb from './toolchains/adsb.js';
 import nr5g from './toolchains/nr5g.js';
 import uwb from './toolchains/uwb.js';
 import btclassic from './toolchains/btclassic.js';
+import tetra from './toolchains/tetra.js';
+import p25 from './toolchains/p25.js';
+import dmr from './toolchains/dmr.js';
+import pager from './toolchains/pager.js';
+import drone from './toolchains/drone.js';
+import satcom from './toolchains/satcom.js';
 
 export const toolchains = {
   BLE: {
@@ -209,4 +215,10 @@ export const toolchains = {
   NR5G: nr5g,
   GSM: gsm,
   UWB: uwb,
+  TETRA: tetra,
+  P25: p25,
+  DMR: dmr,
+  PAGER: pager,
+  DRONE: drone,
+  SATCOM: satcom,
 };

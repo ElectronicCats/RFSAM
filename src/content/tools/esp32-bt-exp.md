@@ -6,6 +6,12 @@ type: software
 protocols:
   - Bluetooth Classic
   - BLE
+status: stale
+statusNote: >-
+  Discovery-only demo; last push 2023-09, upstream dormant. Espressif ships
+  maintained Bluetooth Classic and BLE discovery examples in arduino-esp32.
+statusSource: 'https://github.com/esp32beans/ESP32-BT-exp'
+statusChecked: '2026-12-22'
 repo: 'https://github.com/esp32beans/ESP32-BT-exp'
 note: >-
   An Arduino-ESP32 sketch that brings up the Bluedroid stack in dual-mode

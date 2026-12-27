@@ -116,6 +116,7 @@ const tools = [
     slug: 'whad', name: 'WHAD', vendor: 'WHAD Team', type: 'software',
     protocols: ['BLE', 'Zigbee', 'Thread', '802.15.4', 'LoRaWAN', 'ESB'],
     repo: 'https://github.com/whad-team/whad-client',
+    status: "active", statusNote: "Actively developed: last push 2026-12-14, with an SSTIC 2025 release and a DEF CON 32 talk; the 'Butterfly' nRF52840 firmware is a separate active repo (also catalogued).", statusSource: "https://github.com/whad-team/whad-client", statusChecked: "2026-12-22",
     note: "Wireless Hacking Devices, a unified Python framework and host protocol that drives many radios to sniff and inject across wireless stacks: BLE, IEEE 802.15.4 / Zigbee / RF4CE, Enhanced ShockBurst, Logitech Unifying, LoRaWAN and a generic PHY layer. Backends include the nRF52840 'Butterfly' firmware, an STM32WLxx (LoRa) firmware, ESP32, Ubertooth, APIMote, RZUSBstick, RFStorm/nRF24 and Yard Stick One, plus host HCI, one toolchain and PCAP/Scapy interface across protocols.",
   },
   {
@@ -249,6 +250,84 @@ const tools = [
     slug: 'hostapd-mana', name: 'hostapd-mana', vendor: 'SensePost', type: 'software',
     protocols: ['Wi-Fi'], repo: 'https://github.com/sensepost/hostapd-mana',
     note: "SensePost's modified hostapd for Wi-Fi attacks, the 'MANA' rogue AP that lures clients using their probe history and captures Enterprise/EAP credentials. The engine underneath EAPHammer.",
+  },
+  {
+    slug: 'angryoxide', name: 'AngryOxide', vendor: 'Ragnt', type: 'software',
+    protocols: ['Wi-Fi'], repo: 'https://github.com/Ragnt/AngryOxide',
+    status: "active", statusNote: "Actively developed Rust 802.11 attack tool; last push 2026-12-22.", statusSource: "https://github.com/Ragnt/AngryOxide", statusChecked: "2026-12-22",
+    note: "Modern all-in-one 802.11 attack tool in Rust: channel-hopping capture of PMKIDs and full/half 4-way handshakes with PMF-aware deauthentication and targeted attacks, writing a hashcat-ready hc22000 directly. The current-generation consolidation of the airodump/hcxdumptool/aireplay workflow. Authorised testing only on active features.",
+  },
+  {
+    slug: 'pwnagotchi', name: 'Pwnagotchi', vendor: 'evilsocket', type: 'project',
+    protocols: ['Wi-Fi'], repo: 'https://github.com/evilsocket/pwnagotchi',
+    status: "active", statusNote: "Last push 2026-08-19.", statusSource: "https://github.com/evilsocket/pwnagotchi", statusChecked: "2026-12-22",
+    note: "A reinforcement-learning agent that drives bettercap on a Raspberry Pi to harvest WPA handshakes and PMKIDs unattended, the canonical wardriving capture handheld. Authorised testing only.",
+  },
+  {
+    slug: 'airgeddon', name: 'airgeddon', vendor: 'v1s1t0r1sh3r3', type: 'software',
+    protocols: ['Wi-Fi'], repo: 'https://github.com/v1s1t0r1sh3r3/airgeddon',
+    status: "active", statusNote: "Active multi-use bash wireless-audit script; last push 2026-11-17.", statusSource: "https://github.com/v1s1t0r1sh3r3/airgeddon", statusChecked: "2026-12-22",
+    note: "A bash wireless-audit multitool that drives the individual aircrack-ng and hcx tools under one menu: evil twin, WPS, PMKID and handshake capture, WPA3-SAE handling and DoS. The umbrella orchestrator for the Wi-Fi tools already in this catalogue. Authorised testing only.",
+  },
+  {
+    slug: 'nexmon', name: 'Nexmon', vendor: 'SEEMOO Lab (TU Darmstadt)', type: 'project',
+    protocols: ['Wi-Fi'], repo: 'https://github.com/seemoo-lab/nexmon',
+    status: "active", statusNote: "Last push 2026-11-26.", statusSource: "https://github.com/seemoo-lab/nexmon", statusChecked: "2026-12-22",
+    note: "A C firmware-patching framework for Broadcom/Cypress Wi-Fi chips (Raspberry Pi, some phones) that unlocks monitor mode, frame injection and CSI (channel-state-information) extraction. The main route to monitor mode on embedded Broadcom radios and to Wi-Fi sensing / CSI work.",
+  },
+  {
+    slug: 'bluetoolkit', name: 'BlueToolkit', vendor: 'sgxgsx', type: 'software',
+    protocols: ['Bluetooth', 'BLE'], repo: 'https://github.com/sgxgsx/BlueToolkit',
+    status: "active", statusNote: "Last push 2026-08-23; introduced in a WOOT 2025 paper.", statusSource: "https://github.com/sgxgsx/BlueToolkit", statusChecked: "2026-12-22",
+    note: "An extensible Bluetooth Classic vulnerability-testing framework that bundles many known-exploit checks (KNOB, BIAS, BLUR, BrakTooth and more) with automated reporting, the orchestration runner the BR/EDR descent otherwise lacks. Authorised testing only, against devices you own or are contracted to assess.",
+  },
+  {
+    slug: 'bluespy', name: 'BlueSpy', vendor: 'Tarlogic', type: 'software',
+    protocols: ['Bluetooth'], repo: 'https://github.com/TarlogicSecurity/BlueSpy',
+    status: "active", statusNote: "Last push 2026-04-24.", statusSource: "https://github.com/TarlogicSecurity/BlueSpy", statusChecked: "2026-12-22",
+    note: "A PoC that pairs with an insecure 'Just Works' Bluetooth headset or speaker and records its microphone with no user interaction, a concrete demonstration of the BR/EDR no-MITM-protection finding. Authorised testing only, on devices you own.",
+  },
+  {
+    slug: 'butterfly', name: 'ButteRFly (WHAD firmware)', vendor: 'WHAD Team', type: 'project',
+    protocols: ['BLE', 'Zigbee', '802.15.4', 'ESB', 'ANT'], repo: 'https://github.com/whad-team/butterfly',
+    status: "active", statusNote: "Last push 2026-12-22; the WHAD nRF52840-dongle firmware.", statusSource: "https://github.com/whad-team/butterfly", statusChecked: "2026-12-22",
+    note: "WHAD-enabled firmware for the nRF52840 dongle that sniffs and injects across BLE, IEEE 802.15.4 / Zigbee, Enhanced ShockBurst, Mosart and ANT, the active radio firmware behind the WHAD framework and a successor path for the retired btlejack/butterfly-on-microbit workflows. Authorised testing only on injection.",
+  },
+  {
+    slug: 'fissure', name: 'FISSURE', vendor: 'Assured Information Security', type: 'project',
+    protocols: ['any SDR'], repo: 'https://github.com/ainfosec/FISSURE',
+    status: "active", statusNote: "Last push 2026-12-22.", statusSource: "https://github.com/ainfosec/FISSURE", statusChecked: "2026-12-22",
+    note: "An open RF and reverse-engineering framework: signal detection and classification, protocol discovery, and attack and IQ-recording flows with a library of hooks across many radios, a general RF-assessment workbench comparable in spirit to OSSTMM-wireless tooling.",
+  },
+  {
+    slug: 'rf-swift', name: 'RF Swift', vendor: 'PentHertz', type: 'software',
+    protocols: ['any SDR'], repo: 'https://github.com/PentHertz/RF-Swift',
+    status: "active", statusNote: "Last push 2026-12-21.", statusSource: "https://github.com/PentHertz/RF-Swift", statusChecked: "2026-12-22",
+    note: "A containerised RF toolbox that deploys SDR, hardware and RF-security tools in seconds across Linux/Windows/macOS and x86_64/ARM64/RISC-V, a fast way to get a reproducible RF-assessment environment without disrupting the host OS.",
+  },
+  {
+    slug: 'sdr-plus-plus', name: 'SDR++', vendor: 'Alexandre Rouma', type: 'software',
+    protocols: ['any SDR'], repo: 'https://github.com/AlexandreRouma/SDRPlusPlus',
+    status: "active", statusNote: "Last push 2026-12-15.", statusSource: "https://github.com/AlexandreRouma/SDRPlusPlus", statusChecked: "2026-12-22",
+    note: "A cross-platform general-purpose SDR receiver application with a modular DSP pipeline, a modern alternative to gqrx for live spectrum viewing and demodulation across most SDR hardware.",
+  },
+  {
+    slug: 'sdrangel', name: 'SDRangel', vendor: 'f4exb', type: 'software',
+    protocols: ['any SDR'], repo: 'https://github.com/f4exb/sdrangel',
+    status: "active", statusNote: "Last push 2026-12-22.", statusSource: "https://github.com/f4exb/sdrangel", statusChecked: "2026-12-22",
+    note: "A broad Rx/Tx SDR application with many built-in demodulators and analysers across Airspy, bladeRF, HackRF, LimeSDR, PlutoSDR, RTL-SDR and SDRplay, a one-stop multi-mode SDR workbench.",
+  },
+  {
+    slug: 'sigdigger', name: 'SigDigger', vendor: 'BatchDrake', type: 'software',
+    protocols: ['any SDR'], repo: 'https://github.com/BatchDrake/SigDigger',
+    status: "active", statusNote: "Last push 2026-02-11.", statusSource: "https://github.com/BatchDrake/SigDigger", statusChecked: "2026-12-22",
+    note: "A Qt digital signal analyser (Suscan/Sigutils core) for inspecting unknown signals: waterfall, demodulation, symbol recovery and timing analysis, a reversing complement to Universal Radio Hacker and inspectrum.",
+  },
+  {
+    slug: 'inspectrum', name: 'inspectrum', vendor: 'open source', type: 'software',
+    protocols: ['any SDR'], repo: 'https://github.com/miek/inspectrum',
+    status: "active", statusNote: "Last push 2025-12-06.", statusSource: "https://github.com/miek/inspectrum", statusChecked: "2026-12-22",
+    note: "An offline capture-file analyser for pulling bitstreams and timing out of recorded I/Q: a zoomable spectrogram with cursors for symbol-rate and amplitude/phase extraction, a standard first step when reversing an unknown captured signal.",
   },
 ];
 

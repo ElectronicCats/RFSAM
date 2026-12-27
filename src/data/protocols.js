@@ -16,4 +16,10 @@ export const protocols = [
   { id: 'NR5G',   name: '5G NR',                 band: 'FR1 sub-6 GHz / FR2 mmWave',      prefix: 'RFSAM-NR5G',   status: 'new' },
   { id: 'GSM',    name: 'GSM / 2G',              band: '850 / 900 / 1800 / 1900 MHz',     prefix: 'RFSAM-GSM',    status: 'new' },
   { id: 'UWB',    name: 'Ultra-Wideband',        band: '3.1 to 10.6 GHz',                    prefix: 'RFSAM-UWB',    status: 'new' },
+  { id: 'TETRA',  name: 'TETRA',                 band: '380 to 430 MHz (+ 800 MHz)',           prefix: 'RFSAM-TETRA',  status: 'new' },
+  { id: 'P25',    name: 'P25 (APCO-25)',         band: 'VHF/UHF 136 to 174 / 380 to 520 / 700 to 800 MHz', prefix: 'RFSAM-P25', status: 'new' },
+  { id: 'DMR',    name: 'DMR (Digital Mobile Radio)', band: 'VHF/UHF, 12.5 kHz TDMA',          prefix: 'RFSAM-DMR',    status: 'new' },
+  { id: 'PAGER',  name: 'Pagers (POCSAG / FLEX)', band: '137 to 160 MHz / 929 to 932 MHz',     prefix: 'RFSAM-PAGER',  status: 'new' },
+  { id: 'DRONE',  name: 'Drone RF (UAV / Remote ID)', band: '2.4 / 5.8 GHz (+ BLE/Wi-Fi RID)', prefix: 'RFSAM-DRONE',  status: 'new' },
+  { id: 'SATCOM', name: 'Satellite L-band downlink', band: 'L-band, ~1.5 to 1.6 GHz',          prefix: 'RFSAM-SATCOM', status: 'new' },
 ];

@@ -34,7 +34,7 @@ already researched there).
 
 - One control per file: `src/content/controls/<id-lowercased>.md`, e.g. `rfsam-zwave-cr-01.md`.
 - `id` = `RFSAM-<PROTOCOL>-<LAYER>-<NN>`. **Invariant: the PROTOCOL and LAYER segments MUST equal the `protocol` and `layer` frontmatter fields.** The validator fails otherwise.
-- Protocols: `BLE WIFI LORA LTE RFID SUBG ZIGBEE ZWAVE THREAD GNSS ADSB NR5G GSM UWB`. Layers: `IG SP PHY LL CR AT AP`.
+- Protocols: `BLE BTC WIFI LORA LTE RFID SUBG ZIGBEE ZWAVE THREAD GNSS ADSB NR5G GSM UWB`. Layers: `IG SP PHY LL CR AT AP`.
 
 ## Frontmatter
 
@@ -61,8 +61,8 @@ Full schema + table: `CONTRIBUTING.md` / `src/content.config.ts`. The must-gets:
 ## The ten rules (accuracy first)
 
 1. **Cite or flag everything.** Every nontrivial claim, attack and number maps to a resolvable `references[]` entry. Verify each source actually exists and says what you claim: `gh api repos/<o>/<n>` for a tool, the NVD page for a CVE, the real paper/talk URL. Never assert what you can't cite. (`[[no-unverified-claims]]`)
-2. **Flag uncertainty inline:** `> [!FLAG] the claim: what still needs checking`. A `draft` may carry flags; a `verified` control must have none.
-3. **A sub-agent produces `draft`, never `verified`.** Verification is a separate review pass that resolves the flags and confirms the citations. Set `confidence` honestly (`low`/`medium`/`high`).
+2. **Flag uncertainty inline:** `> [!FLAG] the claim: what still needs checking`. A `draft` may carry flags; a `reviewed` or `verified` control must have none.
+3. **A sub-agent produces `draft`, never `reviewed` or `verified`.** Review is a separate pass that resolves the flags and confirms the citations; verification additionally needs a real field case. Set `confidence` honestly (`low`/`medium`/`high`).
 4. **Align with the Wayfinder.** Read `src/data/toolchains/<proto>.js` for this layer first: reuse its `facts` (bands/modulation), its tools (as `tools[]`), and its attack framing. A control *deepens* what the Wayfinder summarises; they must not contradict.
 5. **BSAM deference.** Where BSAM owns the layer (BLE link-and-above; the deferred IG controls), set `deferred: true`, cite the specific `bsam[]` ids, and describe ONLY the RF-capture prerequisite that reaches the point where the BSAM control applies; do not re-derive BSAM's content. (`src/data/bsamRelation.js`)
 6. **Tone: a north, not novelty.** RFSAM orients and organises; it builds on OSSTMM / BSAM / the SDR-pentest lineage. Never "first / nobody does this / invented". Frame tool & CVE corpora as "representative, check current advisories".
@@ -75,7 +75,7 @@ Full schema + table: `CONTRIBUTING.md` / `src/content.config.ts`. The must-gets:
 
 ## reviewStatus / confidence lifecycle
 
-`stub` (placeholder, little real content) → `draft` (researched, cited, may carry `[!FLAG]`s, what a sub-agent produces) → `verified` (a reviewer resolved every flag and confirmed every citation; ≥ 1 reference, zero unresolved flags). Sub-agents stop at `draft`.
+`stub` (placeholder, little real content) → `draft` (researched, cited, may carry `[!FLAG]`s, what a sub-agent produces) → `reviewed` (a reviewer resolved every flag and confirmed every citation and the method; ≥ 1 reference, zero unresolved flags; the field case may still be an illustrative template) → `verified` (reviewed, and demonstrated with a real field case from captured data). Sub-agents stop at `draft`.
 
 ## What to write (coverage)
 

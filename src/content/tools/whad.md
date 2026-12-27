@@ -11,6 +11,13 @@ protocols:
   - LoRaWAN
   - ESB
 repo: 'https://github.com/whad-team/whad-client'
+status: active
+statusNote: >-
+  Actively developed: last push 2026-12-14, with an SSTIC 2025 release and a DEF
+  CON 32 talk; the 'Butterfly' nRF52840 firmware is a separate active repo (also
+  catalogued).
+statusSource: 'https://github.com/whad-team/whad-client'
+statusChecked: '2026-12-22'
 note: >-
   Wireless Hacking Devices, a unified Python framework and host protocol that
   drives many radios to sniff and inject across wireless stacks: BLE, IEEE

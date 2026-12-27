@@ -89,6 +89,11 @@ Write content under the **layer** keys; the page maps them to the steps above.
   spec?,                // e.g. SDR bandwidth/tuning range, shown as a mono line
   repo? | homepage?,    // VERIFIED url
   software?: [slugs],   // (for hardware) what runs on it, shown on the tool's own page
+  status?,              // 'active' | 'mature' | 'archived' | 'research' | 'eol' | 'stale'; unset = not assessed
+  statusNote?,          // why (required unless 'active')
+  statusSource?,        // url where the status can be checked (required with status)
+  statusChecked?,       // date it was checked (required with status)
+  successor?,           // slug of the replacement, only with 'eol' or 'stale'
 }
 ```
 
