@@ -1,0 +1,111 @@
+[
+  {
+    "slug": "opendroneid-core-c",
+    "name": "Open Drone ID Core C Library",
+    "vendor": "OpenDroneID project",
+    "type": "software",
+    "protocols": [
+      "DRONE"
+    ],
+    "repo": "https://github.com/opendroneid/opendroneid-core-c",
+    "homepage": "https://github.com/opendroneid/opendroneid-core-c",
+    "status": "active",
+    "statusSource": "https://github.com/opendroneid/opendroneid-core-c",
+    "statusChecked": "2026-12-24",
+    "note": "The reference C implementation of the ASTM F3411 / ASD-STAN prEN 4709-002 Remote ID message pack: it encodes and decodes the Basic ID, Location, System (operator / takeoff location), and other RID messages carried over Bluetooth LE and Wi-Fi. It is the library the ESP32 and other receivers build on and the authority for reading the RID fields correctly. A library, not a radio front end; pair it with a capture path."
+  },
+  {
+    "slug": "opendroneid-receiver-android",
+    "name": "Open Drone ID receiver (Android)",
+    "vendor": "OpenDroneID project",
+    "type": "software",
+    "protocols": [
+      "DRONE"
+    ],
+    "repo": "https://github.com/opendroneid/receiver-android",
+    "homepage": "https://github.com/opendroneid/receiver-android",
+    "status": "active",
+    "statusSource": "https://github.com/opendroneid/receiver-android",
+    "statusChecked": "2026-12-24",
+    "note": "The official example Android app that receives Broadcast Remote ID over the phone's own Bluetooth and Wi-Fi and maps the drone and operator position. A fast, no-extra-hardware way to confirm what a nearby aircraft is broadcasting and to see the operator-location leak in the clear. Limited by the phone's radio and by Android scanning throttles, so use the dedicated receivers for thorough capture."
+  },
+  {
+    "slug": "droneid-sniffer",
+    "name": "DroneID (OpenDroneID receiver and spoofer)",
+    "vendor": "alphafox02",
+    "type": "project",
+    "protocols": [
+      "DRONE"
+    ],
+    "repo": "https://github.com/alphafox02/DroneID",
+    "homepage": "https://github.com/alphafox02/DroneID",
+    "status": "active",
+    "statusSource": "https://github.com/alphafox02/DroneID",
+    "statusChecked": "2026-12-24",
+    "note": "A host-side toolkit that ties the two Remote ID transports together: a Bluetooth receiver (reads advertisements from a Sniffle-flashed nRF52840 dongle over serial) and a Wi-Fi monitor-mode receiver feed a decoder that prints the ASTM F3411 fields, including drone and operator position, over a small ZMQ bus; it can also replay a sample pcap to dry-run the chain. The same repository contains a transmit / spoof path (crafts ASTM beacons over BLE and Wi-Fi from an editable JSON); use only the receive path for passive assessment, and treat the transmit path as AUTHORISED, RF-contained lab work. Logging or divulging others' operator locations may be regulated depending on jurisdiction."
+  },
+  {
+    "slug": "esp32-rid-receiver",
+    "name": "RID (ESP32 Remote ID receiver)",
+    "vendor": "Peter J. Burke",
+    "type": "project",
+    "protocols": [
+      "DRONE"
+    ],
+    "repo": "https://github.com/PeterJBurke/RID",
+    "homepage": "https://github.com/PeterJBurke/RID",
+    "status": "stale",
+    "statusSource": "https://github.com/PeterJBurke/RID",
+    "statusChecked": "2026-12-24",
+    "statusNote": "Last commit 2024-03 (checked 2026-12-24); still builds under PlatformIO. A fork of sxjack/uav_electronic_ids using the opendroneid-core-c libraries.",
+    "note": "ESP32 firmware (PlatformIO) that listens for Broadcast Remote ID on both Bluetooth LE and Wi-Fi and displays the received drone and operator latitude / longitude on a small LCD, with no host PC. The simplest standalone field way to confirm a beacon and read the operator-location leak. Built on opendroneid-core-c. Receive and display only; not a logging or analysis platform."
+  },
+  {
+    "slug": "uav-electronic-ids",
+    "name": "UAV electronic IDs (Arduino / ESP32 RID transmitter)",
+    "vendor": "sxjack",
+    "type": "project",
+    "protocols": [
+      "DRONE"
+    ],
+    "repo": "https://github.com/sxjack/uav_electronic_ids",
+    "homepage": "https://github.com/sxjack/uav_electronic_ids",
+    "status": "stale",
+    "statusSource": "https://github.com/sxjack/uav_electronic_ids",
+    "statusChecked": "2026-12-24",
+    "statusNote": "Last commit 2024-01 (checked 2026-12-24); unmaintained but still the common reference ESP32 RID transmitter firmware.",
+    "note": "Arduino / ESP32 classes that transmit standards-conformant electronic-ID (Remote ID) beacons over Wi-Fi and Bluetooth, implementing the ASTM F3411 and ASD-STAN message formats plus ATM / UTM interfaces. Useful as a controlled, known-good signal source to exercise and validate a receiver or detector on the bench. It is a real transmitter: AUTHORISED, contained-lab use only, keep it shielded or conducted and never radiate near real aircraft."
+  },
+  {
+    "slug": "dji-droneid",
+    "name": "DJI DroneID RF Analysis (dji_droneid)",
+    "vendor": "proto17",
+    "type": "software",
+    "protocols": [
+      "DRONE"
+    ],
+    "repo": "https://github.com/proto17/dji_droneid",
+    "homepage": "https://github.com/proto17/dji_droneid",
+    "status": "research",
+    "statusSource": "https://github.com/proto17/dji_droneid",
+    "statusChecked": "2026-12-24",
+    "statusNote": "Explicitly a work in progress; last commit 2024-05 (checked 2026-12-24). The de-facto open reference for demodulating the DJI DroneID beacon, developed with the Ruhr-University Bochum / CISPA groups.",
+    "note": "Octave / MATLAB code that demodulates captured DJI DroneID bursts and recovers the frame fields, the practical open way to reproduce the operator-location extraction from an SDR recording of your own DJI aircraft. Expects a 2.4 GHz capture at about 30.72 MSPS of the burst that repeats roughly every 600 ms (about 10 MHz wide, 15 MHz with guard carriers). A research tool, not a turnkey product. AUTHORISED capture of your own aircraft only; decoding or divulging a third party's beacon may be unlawful."
+  },
+  {
+    "slug": "dronesecurity-rub",
+    "name": "DroneSecurity (Ruhr-University Bochum)",
+    "vendor": "RUB-SysSec (Chair for System Security, Ruhr-University Bochum)",
+    "type": "project",
+    "protocols": [
+      "DRONE"
+    ],
+    "repo": "https://github.com/RUB-SysSec/DroneSecurity",
+    "homepage": "https://github.com/RUB-SysSec/DroneSecurity",
+    "status": "research",
+    "statusSource": "https://github.com/RUB-SysSec/DroneSecurity",
+    "statusChecked": "2026-12-24",
+    "statusNote": "Research artifact accompanying the NDSS 2023 paper; last commit 2023-03 (checked 2026-12-24). Not a maintained product.",
+    "note": "The research release behind the Ruhr-University Bochum DJI DroneID work (NDSS 2023), the reference for the DJI DroneID analysis and the operator-location leakage finding (the beacon exposes the pilot's position). Use it to understand the beacon format and to reproduce the analysis under authorisation, not as a point-and-shoot exploit."
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "gr-iridium",
+    "name": "gr-iridium",
+    "vendor": "muccc (Munich CCC)",
+    "type": "software",
+    "protocols": [
+      "SATCOM"
+    ],
+    "repo": "https://github.com/muccc/gr-iridium",
+    "status": "active",
+    "statusSource": "https://github.com/muccc/gr-iridium",
+    "statusChecked": "2026-12-24",
+    "note": "GNU Radio based Iridium burst detector and demodulator. It takes raw L-band I/Q from an SDR tuned to the Iridium downlink (1616 to 1626.5 MHz), finds the short DQPSK bursts of the TDMA/FDMA air interface and demodulates them into a stream of raw frames (iridium-frames) that iridium-toolkit then parses. The reference open capture front end for Iridium; needs a working GNU Radio install and a wideband L-band SDR."
+  },
+  {
+    "slug": "iridium-toolkit",
+    "name": "iridium-toolkit",
+    "vendor": "muccc (Munich CCC)",
+    "type": "software",
+    "protocols": [
+      "SATCOM"
+    ],
+    "repo": "https://github.com/muccc/iridium-toolkit",
+    "status": "active",
+    "statusSource": "https://github.com/muccc/iridium-toolkit",
+    "statusChecked": "2026-12-24",
+    "note": "Parses the raw frames produced by gr-iridium into readable output: ring-alert and paging channels, frame timing/beam reassembly, and the pager and short-burst-data (SBD) demonstrations. It is representative of the public research showing that parts of the Iridium link, notably pager and some SBD traffic, are carried without encryption. Decoding or divulging other parties' traffic can be illegal depending on jurisdiction: use it on your own or authorised test traffic, with permission."
+  },
+  {
+    "slug": "jaero",
+    "name": "JAERO",
+    "vendor": "Jonti (jontio)",
+    "type": "software",
+    "protocols": [
+      "SATCOM"
+    ],
+    "repo": "https://github.com/jontio/JAERO",
+    "homepage": "https://jontio.zapto.org/hda1/jaero.html",
+    "status": "mature",
+    "statusSource": "https://github.com/jontio/JAERO",
+    "statusChecked": "2026-12-24",
+    "statusNote": "MIT licensed; last commit 2024-09-03 (checked 2026-12-24). Development cadence is slow, but it remains the de-facto open decoder for Inmarsat Classic Aero and STD-C.",
+    "note": "Demodulates and decodes Inmarsat Classic Aero (the satellite datalink aircraft use beyond VHF ACARS range) and STD-C signals from an SDR or soundcard feed, recovering the ACARS messages carried over satellite plus STD-C EGC, FleetNET and SafetyNET traffic. The standard open tool for the Inmarsat side of civilian L-band satcom. Much of this traffic is unencrypted; intercepting or divulging other parties' messages can be illegal depending on jurisdiction."
+  },
+  {
+    "slug": "satdump",
+    "name": "SatDump",
+    "vendor": "SatDump project",
+    "type": "software",
+    "protocols": [
+      "SATCOM"
+    ],
+    "repo": "https://github.com/SatDump/SatDump",
+    "homepage": "https://www.satdump.org",
+    "status": "active",
+    "statusSource": "https://github.com/SatDump/SatDump",
+    "statusChecked": "2026-12-24",
+    "note": "A general satellite data processing suite (GPL-3.0) with both live and offline pipelines and a GUI and CLI. Beyond weather satellites it ships an Inmarsat STD-C decoder (among other L-band pipelines), giving one actively maintained tool to pull STD-C EGC safety and fleet messages from recorded or live I/Q. A broad, well maintained complement or alternative to JAERO on the Inmarsat side."
+  },
+  {
+    "slug": "acarsdec",
+    "name": "acarsdec",
+    "vendor": "Thierry Leconte (TLeconte)",
+    "type": "software",
+    "protocols": [
+      "SATCOM"
+    ],
+    "repo": "https://github.com/TLeconte/acarsdec",
+    "status": "archived",
+    "statusSource": "https://github.com/TLeconte/acarsdec",
+    "statusChecked": "2026-12-24",
+    "statusNote": "Archived (read-only) on GitHub 2025-07-31; last push the same date (checked 2026-12-24). Still builds and is in wide use.",
+    "note": "SDR decoder for the aeronautical ACARS datalink. Scope boundary to be honest about: acarsdec decodes the terrestrial VHF ACARS link (around 131 MHz), NOT the L-band satellite downlink; the satellite Aero/ACARS link is decoded by JAERO. It is catalogued here as the reference decoder for the ACARS message format that the satellite link also carries, useful when correlating VHF and satellite ACARS for the same aircraft. ACARS is unencrypted; handle other parties' traffic per local law."
+  }
+]

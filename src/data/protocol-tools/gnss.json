@@ -51,5 +51,15 @@
     "protocols": ["GNSS"],
     "homepage": "https://www.u-blox.com/en/product/u-center",
     "note": "u-blox's free (proprietary) evaluation and configuration software for u-blox receivers. Connects over the serial/USB port and shows the raw NMEA and binary UBX messages, satellite view, signal levels and the live fix, and lets you reconfigure the receiver. The go-to GUI for inspecting exactly what a u-blox module is reporting; Windows-native (u-center 2 for newer modules)."
+  },
+  {
+    "slug": "signalsim", "name": "SignalSim", "vendor": "globsky", "type": "software",
+    "protocols": ["GNSS"],
+    "status": "active",
+    "statusNote": "Last push 2026-11-10.",
+    "statusSource": "https://github.com/globsky/SignalSim",
+    "statusChecked": "2026-12-22",
+    "note": "A multi-stage, multi-constellation GNSS signal and data simulator (GPS, Galileo, GLONASS, BeiDou) driven by JSON scenarios. Where gps-sdr-sim emits GPS L1 C/A only, SignalSim covers the other constellations the GNSS controls list as in scope. Simulating GNSS onto a transmit-capable SDR is for a conducted or shielded lab only.",
+    "repo": "https://github.com/globsky/SignalSim"
   }
 ]

@@ -6,6 +6,7 @@ export const layerRank = (id) => LAYER_IDS.indexOf(id);
 export const PROTOCOL_IDS = [
   'BLE', 'BTC', 'WIFI', 'LORA', 'LTE', 'RFID', 'SUBG',
   'ZIGBEE', 'ZWAVE', 'THREAD', 'GNSS', 'ADSB', 'NR5G', 'GSM', 'UWB',
+  'TETRA', 'P25', 'DMR', 'PAGER', 'DRONE', 'SATCOM',
 ];
 
 export const CRITICALITY_IDS = ['info', 'low', 'medium', 'high', 'critical'];
