@@ -218,7 +218,7 @@ Reception is passive. No step transmits. Decoding or divulging others' DMR traff
    Expected: an editable text dump of the radio's configuration listing its channels (frequency, color code, slot), its contact/talkgroup list, and any privacy key entries. This resolves fleet radio IDs and talkgroup labels and reveals which privacy mode and key number the fleet uses.
    > [!FLAG] exact dmrconfig subcommand: dmrconfig's read/convert subcommands differ by version and radio model. Confirm the correct invocation (read codeplug to image vs convert to text config) against `dmrconfig --help` and the supported-model list before use.
 
-7. Record the inventory as the finding: band and exact frequency; tier and topology (I / II conventional / III or vendor trunked); vendor variant; color code; the talkgroup list and which talkgroups carry what; the observed radio IDs and their resolution (RadioID.net for amateur, codeplug for fleet); and the privacy mode in use. This profile scopes every later DMR control (capture at /RFSAM/controls/rfsam-dmr-ll-01, privacy decode, and any authorised active test).
+7. Record the inventory as the finding: band and exact frequency; tier and topology (I / II conventional / III or vendor trunked); vendor variant; color code; the talkgroup list and which talkgroups carry what; the observed radio IDs and their resolution (RadioID.net for amateur, codeplug for fleet); and the privacy mode in use. This profile scopes every later DMR control (capture at /controls/rfsam-dmr-ll-01, privacy decode, and any authorised active test).
 
 ## Field case
 

@@ -154,7 +154,7 @@ This control is receive-only. TETRA bands carry licensed, frequently mission-cri
    ```
    Expected: a 10-second 8-bit I/Q capture (centre and sample rate set to your candidate) you can re-open in gqrx or inspection tools to confirm the constant-envelope downlink and the 4-slot cadence. Log the SDR's overflow counter; a capture with overflows is silently incomplete.
 
-4. Confirm it is TETRA and not a lookalike. The pi/4-DQPSK, 25 kHz, 4-slot TDMA fingerprint distinguishes TETRA from TETRAPOL, DMR, P25 and NXDN [etsi392]. The authoritative confirmation is that an open TETRA demodulator locks to the known 25 kHz TETRA burst timing on the candidate carrier; the demodulation and control-channel decode belong to the Capture (Lower-Layer) step and the protocol's Wayfinder (/RFSAM/wayfinder/tetra), not to this survey [osmotetra]. At this step, record only that the signal is consistent with TETRA.
+4. Confirm it is TETRA and not a lookalike. The pi/4-DQPSK, 25 kHz, 4-slot TDMA fingerprint distinguishes TETRA from TETRAPOL, DMR, P25 and NXDN [etsi392]. The authoritative confirmation is that an open TETRA demodulator locks to the known 25 kHz TETRA burst timing on the candidate carrier; the demodulation and control-channel decode belong to the Capture (Lower-Layer) step and the protocol's Wayfinder (/wayfinder/tetra), not to this survey [osmotetra]. At this step, record only that the signal is consistent with TETRA.
 
 5. For the 800 MHz band, or to map many carriers at once, sweep wide with the HackRF:
    ```bash

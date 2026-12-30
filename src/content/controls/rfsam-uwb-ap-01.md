@@ -217,7 +217,7 @@ This control is AUTHORISED and RF-contained only: assess your own vehicle/device
      ranging blocked -> consumer did : [FILL: refused | unlocked/open | fell back to BLE RSSI]
    ```
 
-5. **If it falls back, test the fallback path.** When the application degrades to a Bluetooth/RSSI proximity signal, confirm whether that fallback is relay-vulnerable: a relay of the amplitude-based link makes a distant key appear near, the attack UWB was meant to replace [`francillon2011relay`]. The BLE/NFC bootstrap and any RSSI fallback are assessed in the BLE and RFID/NFC Wayfinders (/RFSAM/wayfinder/ble, /RFSAM/wayfinder/rfid); a fallback that re-admits relay voids the UWB gate.
+5. **If it falls back, test the fallback path.** When the application degrades to a Bluetooth/RSSI proximity signal, confirm whether that fallback is relay-vulnerable: a relay of the amplitude-based link makes a distant key appear near, the attack UWB was meant to replace [`francillon2011relay`]. The BLE/NFC bootstrap and any RSSI fallback are assessed in the BLE and RFID/NFC Wayfinders (/wayfinder/ble, /wayfinder/rfid); a fallback that re-admits relay voids the UWB gate.
 
 6. **Record the trust mapping.** For each input condition, (secure OK), (reduced), (denied), (legacy/non-secure presented), (fallback), record what the application decided. The finding is the set of input conditions under which the proximity gate can be satisfied without a genuine, in-range, STS-authenticated measurement.
 
@@ -225,7 +225,7 @@ This control is AUTHORISED and RF-contained only: assess your own vehicle/device
 
 Representative worked example (no measured author field data; values to be filled by the tester and marked `[FILL: ...]`, do not treat the placeholders as findings):
 
-A CCC Digital Key bench rig was set up under authorisation in an RF-shielded room: an owner's test vehicle module acting as the ranging responder, a paired test phone/key as the initiator, HRP channel 5, STS mode 1, with the BLE bootstrap parameters recovered at the IG step (see RFSAM-UWB-IG and the BLE Wayfinder, /RFSAM/wayfinder/ble). Step 2 captured the live round with the SEEMOO sniffer and confirmed an STS-protected 802.15.4z exchange (`poll / response / final`), so the gate was in fact relying on secure ranging rather than a legacy round: `[FILL: STS mode/length observed]`.
+A CCC Digital Key bench rig was set up under authorisation in an RF-shielded room: an owner's test vehicle module acting as the ranging responder, a paired test phone/key as the initiator, HRP channel 5, STS mode 1, with the BLE bootstrap parameters recovered at the IG step (see RFSAM-UWB-IG and the BLE Wayfinder, /wayfinder/ble). Step 2 captured the live round with the SEEMOO sniffer and confirmed an STS-protected 802.15.4z exchange (`poll / response / final`), so the gate was in fact relying on secure ranging rather than a legacy round: `[FILL: STS mode/length observed]`.
 
 A third programmable DW3000 peer was then introduced under the RFSAM-UWB-AT-01 method to drive the reported distance below truth (Step 3). At a tape-measured `12.00 m`, across `N = [FILL: number of rounds]` the consumer saw a reported distance as low as `[FILL: measured min, m]`; the gate's decision was recorded as `[FILL: unlocked | refused | no change]`. Ranging was then blocked (Step 4) and the consumer's loss-of-ranging behaviour recorded as `[FILL: refused | failed open | fell back to BLE RSSI]`; where a fallback occurred, whether that fallback admitted a relay was recorded as `[FILL: relay admitted | refused]` (Step 5).
 

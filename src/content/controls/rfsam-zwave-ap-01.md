@@ -180,8 +180,8 @@ the Black Hat USA 2013 "Honey, I'm Home!!" work by Fouladi and Ghanoun) showed
 attacks on Z-Wave home-automation and access-control devices, establishing the
 application layer as a real target (cso2013homes). This control owns the
 enumeration-and-exercise step that sits on top of RFSAM's
-[region/frequency](/RFSAM/controls/rfsam-zwave-sp-01) and
-[key-establishment](/RFSAM/controls/rfsam-zwave-cr-01) controls: once you know
+[region/frequency](/controls/rfsam-zwave-sp-01) and
+[key-establishment](/controls/rfsam-zwave-cr-01) controls: once you know
 the band and the security class, you ask the device what it exposes and test what
 it will do without proof of authorisation.
 
@@ -197,8 +197,8 @@ an RF-shielded space so you do not reach a neighbour's network. Prefer the
 passive and vendor paths before any active injection.
 
 1. Confirm the region and security class first with the
-   [SP](/RFSAM/controls/rfsam-zwave-sp-01) and
-   [CR](/RFSAM/controls/rfsam-zwave-cr-01) controls, and capture/decode the
+   [SP](/controls/rfsam-zwave-sp-01) and
+   [CR](/controls/rfsam-zwave-cr-01) controls, and capture/decode the
    network per RFSAM-RES-18 so you hold the Home ID and the target Node ID.
 
 2. Enumerate the application surface. Passively discover networks, then actively

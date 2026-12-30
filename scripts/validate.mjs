@@ -33,6 +33,9 @@ export function checkControl({ data, body, file }, reg) {
     if (!(data.references ?? []).length) errs.push(`${tag}${data.reviewStatus} control needs at least one reference`);
     if (/\[!FLAG\]/.test(body)) errs.push(`${tag}${data.reviewStatus} control has unresolved [!FLAG] markers`);
   }
+  if (/\/RFSAM\/(controls|wayfinder|resources|tools|methodology|roadmap)\b/.test(body ?? '')) {
+    errs.push(`${tag}body uses the old '/RFSAM/' path prefix; internal links are root-relative (e.g. /controls/rfsam-ble-at-01)`);
+  }
   return errs;
 }
 
@@ -84,11 +87,49 @@ export function checkCoverage(coverageMap, controlIds) {
   return errs;
 }
 
+// Wayfinder toolchains (WAYFINDER-AUTHORING.md, rules 2 and 5): every slug resolves,
+// software is bonded to the hardware or input it needs, and a radio that software
+// runs on is that software's dep, not a second tool hanging off the step.
+export function checkToolchains(toolchains, reg) {
+  const errs = [];
+  const isHardware = (slug) => reg.toolTypes?.get(slug) === 'hardware';
+  for (const [proto, tc] of Object.entries(toolchains)) {
+    for (const [layer, def] of Object.entries(tc.layers ?? {})) {
+      const tag = `toolchains.${proto}.${layer}: `;
+      if (def.decoder && !reg.toolSlugs.has(def.decoder)) errs.push(`${tag}unknown decoder slug '${def.decoder}'`);
+      const tools = def.tools ?? [];
+      const depended = new Set(tools.flatMap((t) => t.deps ?? []));
+      for (const t of tools) {
+        if (!reg.toolSlugs.has(t.tool)) { errs.push(`${tag}unknown tool slug '${t.tool}'`); continue; }
+        for (const d of t.deps ?? []) {
+          if (!reg.toolSlugs.has(d)) errs.push(`${tag}unknown dep slug '${d}' under '${t.tool}'`);
+        }
+        if (!isHardware(t.tool) && !(t.deps ?? []).length && !t.needs) {
+          errs.push(`${tag}software '${t.tool}' has no deps and no needs; bond it to the hardware or input it depends on`);
+        }
+        if (isHardware(t.tool) && depended.has(t.tool)) {
+          errs.push(`${tag}hardware '${t.tool}' is a step tool and also a dep of software in the same step; keep it only as the dep`);
+        }
+      }
+    }
+  }
+  return errs;
+}
+
 function idsFromDir(dir, field) {
   const out = new Set();
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
     const { data } = matter(readFileSync(join(dir, f), 'utf8'));
     out.add(field ? data[field] : f.replace(/\.md$/, ''));
+  }
+  return out;
+}
+
+function toolTypesFromDir(dir) {
+  const out = new Map();
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+    const { data } = matter(readFileSync(join(dir, f), 'utf8'));
+    out.set(f.replace(/\.md$/, ''), data.type ?? 'hardware');
   }
   return out;
 }
@@ -99,6 +140,7 @@ export async function loadRegistries() {
     bsamKeys: new Set(Object.keys(bsam)),
     resourceIds: idsFromDir('src/content/resources', 'id'),
     toolSlugs: idsFromDir('src/content/tools', null),
+    toolTypes: toolTypesFromDir('src/content/tools'),
   };
 }
 
@@ -116,20 +158,9 @@ export async function runValidation() {
   const { coverageMap } = await import('../src/data/coverage-map.js');
   all.push(...checkCoverage(coverageMap, controlIds));
 
-  // Toolchain integrity: every referenced tool slug must exist, and every
-  // hardware tool's `software` slugs must exist.
+  // Toolchain integrity: slugs resolve and the Wayfinder bonding rules hold.
   const { toolchains } = await import('../src/data/toolchains.js');
-  for (const [proto, tc] of Object.entries(toolchains)) {
-    for (const [layer, def] of Object.entries(tc.layers ?? {})) {
-      if (def.decoder && !reg.toolSlugs.has(def.decoder)) all.push(`toolchains.${proto}.${layer}: unknown decoder slug '${def.decoder}'`);
-      for (const t of def.tools ?? []) {
-        if (!reg.toolSlugs.has(t.tool)) all.push(`toolchains.${proto}.${layer}: unknown tool slug '${t.tool}'`);
-        for (const d of t.deps ?? []) {
-          if (!reg.toolSlugs.has(d)) all.push(`toolchains.${proto}.${layer}: unknown dep slug '${d}' under '${t.tool}'`);
-        }
-      }
-    }
-  }
+  all.push(...checkToolchains(toolchains, reg));
   for (const f of readdirSync('src/content/tools').filter((f) => f.endsWith('.md'))) {
     const { data } = matter(readFileSync(join('src/content/tools', f), 'utf8'));
     all.push(...checkTool({ data, file: f }, reg));

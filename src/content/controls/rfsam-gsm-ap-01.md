@@ -18,17 +18,17 @@ objective: >-
   establishing whether subscriber content is confidentiality-protected end to end
   or only by the (defeatable) radio cipher.
 intro: >-
-  GSM protects the air interface with the A5 ciphers (/RFSAM/controls/rfsam-gsm-cr-01)
+  GSM protects the air interface with the A5 ciphers (/controls/rfsam-gsm-cr-01)
   and nothing above them: SMS, USSD and call-control are plain Layer 3 payloads
   carried on the SDCCH and TCH, with no end-to-end encryption. So the moment the
   radio cipher is absent (A5/0) or recovered (A5/1), the message text, the dialled
   numbers and any supplementary-service transaction are readable in the same
   GSMTAP capture the link controls already produce. This control reads that
   application-layer exposure in Wireshark. It is the content half of the GSM
-  capture chain: the carrier survey (/RFSAM/controls/rfsam-gsm-sp-01) finds the
-  ARFCN, the link control (/RFSAM/controls/rfsam-gsm-ll-01) enumerates the
+  capture chain: the carrier survey (/controls/rfsam-gsm-sp-01) finds the
+  ARFCN, the link control (/controls/rfsam-gsm-ll-01) enumerates the
   signalling and identity exposure, the cipher control
-  (/RFSAM/controls/rfsam-gsm-cr-01) establishes and where needed defeats the A5
+  (/controls/rfsam-gsm-cr-01) establishes and where needed defeats the A5
   cipher, and this control inspects the content those steps unlock. The BSAM
   registry is Bluetooth-only, so RFSAM owns this control end to end.
 prerequisites:
@@ -60,7 +60,7 @@ attacks:
       above the link.
     preconditions: >-
       An authorised capture of a cell running A5/0 (no ciphering) or an A5/1 session
-      whose key has been recovered (see /RFSAM/controls/rfsam-gsm-cr-01), so the
+      whose key has been recovered (see /controls/rfsam-gsm-cr-01), so the
       SDCCH/TCH frames carrying the SMS CP/RP transport and the call-control
       messages decode to plaintext.
     summary: >-
@@ -170,7 +170,7 @@ lastResearched: 2026-12-25
 
 ## Mechanism
 
-GSM confidentiality is supplied entirely at the radio link, by the A5 ciphers applied after the Cipher Mode Command (/RFSAM/controls/rfsam-gsm-cr-01). Nothing above that link adds protection of its own: the Layer 3 call-control messages, the point-to-point SMS and the USSD supplementary-service transactions are plain signalling payloads carried on the Standalone Dedicated Control Channel (SDCCH) and, for the voice bearer, the Traffic Channel (TCH). So the single fact that decides application-layer exposure is the one established by the cipher control: if the cell runs A5/0 (no ciphering) or the captured A5/1 session key has been recovered [nohl2009], then every payload above the link decodes to plaintext in the same GSMTAP capture the link controls already produce [grgsm].
+GSM confidentiality is supplied entirely at the radio link, by the A5 ciphers applied after the Cipher Mode Command (/controls/rfsam-gsm-cr-01). Nothing above that link adds protection of its own: the Layer 3 call-control messages, the point-to-point SMS and the USSD supplementary-service transactions are plain signalling payloads carried on the Standalone Dedicated Control Channel (SDCCH) and, for the voice bearer, the Traffic Channel (TCH). So the single fact that decides application-layer exposure is the one established by the cipher control: if the cell runs A5/0 (no ciphering) or the captured A5/1 session key has been recovered [nohl2009], then every payload above the link decodes to plaintext in the same GSMTAP capture the link controls already produce [grgsm].
 
 Point-to-point SMS is transported on the radio interface by the Short Message Control and Relay protocols (CP/RP) specified in 3GPP TS 24.011, which wrap the message and carry it over the SDCCH [ts24011]; the message itself (the originating and destination addresses, the protocol identifier TP-PID, the data-coding scheme TP-DCS, and the user data, i.e. the text) is the Transfer-Protocol Data Unit of TS 23.040 [ts23040]. Because there is no end-to-end encryption, an SMS carrying a one-time passcode, a password reset, or any other sensitive text is readable off the air once the link cipher is defeated. The same is true of call-control: the Setup and related messages name the called and calling numbers, so an unciphered or decrypted SDCCH exposes who is calling whom [ts24011][ts23040].
 
@@ -189,7 +189,7 @@ USSD completes the picture. Unstructured Supplementary Service Data (balance che
 > jurisdictions. Do not send a silent SMS toward any handset that is not your own
 > test device.
 
-1. **Reach a decoded GSM downlink.** Carry forward the ARFCN, downlink frequency and ppm from the carrier survey (RFSAM-RES-23 and /RFSAM/controls/rfsam-gsm-sp-01), then demodulate and decode with gr-gsm so each frame is forwarded as GSMTAP over UDP to localhost port 4729:
+1. **Reach a decoded GSM downlink.** Carry forward the ARFCN, downlink frequency and ppm from the carrier survey (RFSAM-RES-23 and /controls/rfsam-gsm-sp-01), then demodulate and decode with gr-gsm so each frame is forwarded as GSMTAP over UDP to localhost port 4729:
    ```bash
    kal -c 12 -g 40
    grgsm_livemon_headless -f 937.4M -g 40 --ppm <N>
@@ -202,13 +202,13 @@ USSD completes the picture. Unstructured Supplementary Service Data (balance che
    ```
    Expected: Mobility Management, Radio Resource and, once a dedicated channel is active, Call Control and SMS frames in the Info column. This proves the content dissectors are working before you assess exposure [grgsm].
 
-3. **Determine the cipher state first.** This control only yields content when the link is readable. Confirm from the Cipher Mode Command whether the cell runs A5/0 (content is already plaintext) or A5/1/A5/2 (content is ciphered until decrypted), exactly as the cipher control does (/RFSAM/controls/rfsam-gsm-cr-01):
+3. **Determine the cipher state first.** This control only yields content when the link is readable. Confirm from the Cipher Mode Command whether the cell runs A5/0 (content is already plaintext) or A5/1/A5/2 (content is ciphered until decrypted), exactly as the cipher control does (/controls/rfsam-gsm-cr-01):
    ```text
    gsm_a.dtap.msg_rr_type == 0x35
    ```
    If the cell runs A5/0, skip to step 5. If it runs A5/1 and you are authorised to decrypt, continue to step 4. If it runs A5/3 (KASUMI), the content is not recoverable by this chain and the control's verdict is "content confidentiality holds at the link layer for this session".
 
-4. **(Authorised lab only) Decrypt the A5/1 SDCCH/TCH so its content becomes readable.** Recover the session key Kc with Kraken against the A5/1 rainbow tables (the key-recovery procedure is step 6 of /RFSAM/controls/rfsam-gsm-cr-01), then decode the dedicated channel with the recovered key so the Layer 3 payloads decrypt:
+4. **(Authorised lab only) Decrypt the A5/1 SDCCH/TCH so its content becomes readable.** Recover the session key Kc with Kraken against the A5/1 rainbow tables (the key-recovery procedure is step 6 of /controls/rfsam-gsm-cr-01), then decode the dedicated channel with the recovered key so the Layer 3 payloads decrypt:
    ```bash
    grgsm_decode -c capture.cfile -s <samp_rate> -a <ARFCN> -m SDCCH8 -t <ts> -e 1 -k 0xNN,0xNN,0xNN,0xNN,0xNN,0xNN,0xNN,0xNN
    ```
@@ -256,6 +256,6 @@ GSM provides no end-to-end confidentiality above the radio link, so the exposure
 
 - **Integrator (device and product owners).** Prefer radios and configurations that resist silent downgrade to GSM and that do not fall back to an unauthenticated, weakly-ciphered 2G carrier for sensitive traffic; a device that stays on an authenticated, A5/3-or-better (or 4G/5G) link removes itself from the population whose content this chain can read [nohl2009]. Surface the active cipher and any 2G fallback to the user where the baseband allows it.
 
-- **Operator (network and defenders).** Run A5/3 (KASUMI) and disable A5/1 and A5/0 so the content layer is not readable even when captured; the single most effective control here is the same one the cipher control recommends [nohl2009]. Reduce the value of silent-SMS and paging-based tracking by paging on TMSI and reallocating TMSIs promptly (/RFSAM/controls/rfsam-gsm-ll-01) [kune2012]. Where possible retire 2G or gate downgrade from 4G/5G.
+- **Operator (network and defenders).** Run A5/3 (KASUMI) and disable A5/1 and A5/0 so the content layer is not readable even when captured; the single most effective control here is the same one the cipher control recommends [nohl2009]. Reduce the value of silent-SMS and paging-based tracking by paging on TMSI and reallocating TMSIs promptly (/controls/rfsam-gsm-ll-01) [kune2012]. Where possible retire 2G or gate downgrade from 4G/5G.
 
 - **Auditor / operator of the test.** Keep the capture and decode receive-only and transmit nothing on licensed cellular spectrum. The decrypt step and the silent-SMS probe are authorised-testing-only: use your own equipment, your own test SIMs and test handsets, RF shielding or a conducted path where relevant, and explicit written permission, and never direct a silent SMS at a device that is not your own test handset. Treat the content-exposure inventory as a confidentiality and privacy finding, and conduct any active rogue-cell follow-on only under the authorised-testing framing of the GSM AT-layer work. There is no BSAM cellular control to defer to; this is RFSAM's domain.

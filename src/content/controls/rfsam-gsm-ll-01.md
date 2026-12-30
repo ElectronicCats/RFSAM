@@ -22,8 +22,8 @@ intro: >-
   credential, and the content leaks who is present and, when the cell pages by
   IMSI or forces an Identity Request, the permanent subscriber identity itself.
   This control enumerates that exposure from a passive capture. It pairs with the
-  carrier survey (/RFSAM/controls/rfsam-gsm-sp-01) that finds the ARFCN and the
-  cipher/identity verdict (/RFSAM/controls/rfsam-gsm-cr-01). The BSAM registry is
+  carrier survey (/controls/rfsam-gsm-sp-01) that finds the ARFCN and the
+  cipher/identity verdict (/controls/rfsam-gsm-cr-01). The BSAM registry is
   Bluetooth-only, so RFSAM owns this control end to end.
 prerequisites:
   hardware:
@@ -160,7 +160,7 @@ A GSM carrier (200 kHz, indexed by ARFCN) is divided by TDMA into 8 timeslots, a
 
 None of these control channels is confidentiality-protected before ciphering starts, and the broadcast ones never are, so any receiver in range decodes them without a credential. Two exposures follow. First, the paging channel leaks presence and, with care, location. Foo Kune et al. show that by listening to the broadcast GSM channels with commodity hardware and open-source software, an observer can tell whether a target device is present within roughly 100 square km covered by several towers, or within about 1 square km of a single tower, and can defeat the temporary identifier that is supposed to protect the subscriber: by repeatedly triggering a page toward a known phone number (for example a silent SMS or a quickly cancelled call) and correlating which TMSI is paged each time, the phone number is mapped to its current TMSI, after which that TMSI can be followed [kune2012]. The Immediate Assignment that the AGCH sends in response to the target's access attempt names the dedicated channel the target moves to, which is what lets the observer follow it off the shared paging channel [kune2012][ts44018].
 
-Second, the identity itself can be exposed. The permanent subscriber identity (IMSI) is meant to be hidden behind a network-assigned temporary identity (TMSI), appearing on the air only during attach or location update when no valid TMSI is held [ts23003]. But a cell may page by IMSI, or compel disclosure with an Identity Request, and because GSM authenticates one-way (the handset authenticates to the network, the network never proves itself), the handset answers [dabrowski2014][nohl2009]. A passive observer that sees the cell paging by IMSI, or sees an IMSI in an Identity Response, therefore has a privacy finding (the subscriber is trackable) and the on-air signature that an active IMSI catcher abuses by impersonating the cell and demanding the IMSI [dabrowski2014]. This control reads only the passive exposure from the control and paging channels; confirming the A5 cipher in force and any key recovery are the work of the cipher control (/RFSAM/controls/rfsam-gsm-cr-01), and the active rogue-cell technique is authorised-testing-only and belongs to the GSM AT-layer control.
+Second, the identity itself can be exposed. The permanent subscriber identity (IMSI) is meant to be hidden behind a network-assigned temporary identity (TMSI), appearing on the air only during attach or location update when no valid TMSI is held [ts23003]. But a cell may page by IMSI, or compel disclosure with an Identity Request, and because GSM authenticates one-way (the handset authenticates to the network, the network never proves itself), the handset answers [dabrowski2014][nohl2009]. A passive observer that sees the cell paging by IMSI, or sees an IMSI in an Identity Response, therefore has a privacy finding (the subscriber is trackable) and the on-air signature that an active IMSI catcher abuses by impersonating the cell and demanding the IMSI [dabrowski2014]. This control reads only the passive exposure from the control and paging channels; confirming the A5 cipher in force and any key recovery are the work of the cipher control (/controls/rfsam-gsm-cr-01), and the active rogue-cell technique is authorised-testing-only and belongs to the GSM AT-layer control.
 
 ## Procedure
 
@@ -170,7 +170,7 @@ Second, the identity itself can be exposed. The permanent subscriber identity (I
 > a lab or explicitly authorised-engagement technique on equipment you own or are
 > permitted to test.
 
-1. **Find a live cell and lock its ARFCN.** Sweep the regional band with kalibrate to list carriers with a live BTS, their power, and the radio's clock error, then read the precise ppm offset on the strongest one (the full carrier survey is RFSAM-RES-23 and the paired control /RFSAM/controls/rfsam-gsm-sp-01):
+1. **Find a live cell and lock its ARFCN.** Sweep the regional band with kalibrate to list carriers with a live BTS, their power, and the radio's clock error, then read the precise ppm offset on the strongest one (the full carrier survey is RFSAM-RES-23 and the paired control /controls/rfsam-gsm-sp-01):
    ```bash
    kal -s GSM900 -g 40
    kal -c 12 -g 40
@@ -221,7 +221,7 @@ This illustrates the write-up; substitute your own measured values and do not tr
 - Immediate Assignment observed on AGCH: [FILL: yes/no, assigned channel type]
 - Verdict: [FILL: e.g. "cell pages by TMSI, no IMSI exposure observed during the window" or "cell exposed IMSI during location updating, subscriber trackable"]
 
-The public GSM sample captures that ship with gr-gsm and the SRLabs Airprobe How-To (used as the field case in /RFSAM/controls/rfsam-gsm-cr-01) decode the same control-channel structure end to end, and can stand in as a reproducible dry run before a live authorised capture [grgsm].
+The public GSM sample captures that ship with gr-gsm and the SRLabs Airprobe How-To (used as the field case in /controls/rfsam-gsm-cr-01) decode the same control-channel structure end to end, and can stand in as a reproducible dry run before a live authorised capture [grgsm].
 
 > [!FLAG] no live field data: this control is a draft with an illustrative field
 > case only. The specific MCC/MNC/LAC, paging behaviour and harvested identities

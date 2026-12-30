@@ -157,7 +157,7 @@ This is a receive-only, legally sensitive activity. Receiving may be lawful in y
    ```
    Expected: short-lived bursts flickering on and off at changing frequencies across 1616 to 1626.5 MHz as spot beams pass overhead, visibly different from Inmarsat's steady lines. Burst activity that comes and goes within seconds, scattered across the band, is the Iridium signature.
 
-4. Rule out the GNSS band. Confirm the carriers you found are below 1559 MHz (Inmarsat) or in 1616 to 1626.5 MHz (Iridium), and that you are not looking at a GNSS signal in 1559 to 1610 MHz (GPS L1 is 1575.42 MHz). If a "carrier" sits near 1575.42 MHz it is almost certainly GNSS, covered by the GNSS wayfinder (/RFSAM/wayfinder/gnss), not satcom.
+4. Rule out the GNSS band. Confirm the carriers you found are below 1559 MHz (Inmarsat) or in 1616 to 1626.5 MHz (Iridium), and that you are not looking at a GNSS signal in 1559 to 1610 MHz (GPS L1 is 1575.42 MHz). If a "carrier" sits near 1575.42 MHz it is almost certainly GNSS, covered by the GNSS wayfinder (/wayfinder/gnss), not satcom.
 
 5. Optionally confirm the structure (still receive-only) by handing a short capture to the matching front end, to verify the signal really is what the waterfall suggested rather than to decode third-party content. For Iridium, feed wideband I/Q through gr-iridium's `iridium-extractor` and glance at whether frames are detected:
    ```bash

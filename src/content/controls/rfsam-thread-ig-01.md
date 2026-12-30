@@ -27,7 +27,7 @@ intro: >-
   both strong, so this inventory targets the real attack surface (commissioning,
   weak or exposed setup codes, an open onboarding window), not the cipher. It is a
   passive OSINT and inventory step, the frame-level link capture is the paired
-  control /RFSAM/controls/rfsam-thread-ll-01.
+  control /controls/rfsam-thread-ll-01.
 prerequisites:
   hardware:
     - 'No RF capture radio is required for the OSINT inventory itself'
@@ -170,9 +170,9 @@ Thread is an IPv6 mesh over the IEEE 802.15.4 2.4 GHz O-QPSK PHY, the same radio
 as Zigbee, so a spectrum view alone cannot tell the two apart; you distinguish them by
 what rides on top (Thread carries 6LoWPAN-compressed IPv6 and MLE, Zigbee carries its own
 NWK/APS layers) [ot-network-discovery]. That frame-level call belongs to the paired link
-capture control (/RFSAM/controls/rfsam-thread-ll-01). At this layer the job is OSINT and
+capture control (/controls/rfsam-thread-ll-01). At this layer the job is OSINT and
 inventory with no RF: for a Matter product almost everything that matters is in plain
-sight, and the honest headline from the Thread Wayfinder (/RFSAM/wayfinder/thread) is that
+sight, and the honest headline from the Thread Wayfinder (/wayfinder/thread) is that
 both the Thread link cipher and Matter's operational crypto are strong, so what you are
 inventorying is the commissioning surface, not a way to break AES.
 
@@ -186,7 +186,7 @@ payload (`payload parse-setup-payload`), and its guide documents reading the dis
 and setup PIN alongside the Vendor ID and Product ID [matter-chip-tool-guide]. The passcode
 is the weak link: it keys the first PASE (SPAKE2+) session, so a default, guessable, or
 photographed setup code is what collapses the commissioning gate (the exploitation of that
-code is assessed at /RFSAM/controls/rfsam-thread-cr-01, this control only inventories
+code is assessed at /controls/rfsam-thread-cr-01, this control only inventories
 whether the code is exposed or weak).
 
 The second artifact is the **Distributed Compliance Ledger (DCL)**: the Vendor ID and
@@ -216,7 +216,7 @@ representative, not exhaustive: check current CSA advisories for the shipped bui
 > assess). The only semi-active step, a BLE scan for commissionable nodes, is receive-only:
 > run it against your own equipment and test devices, and browse DNS-SD only on a network
 > you are authorised to be on. Do not attempt PASE, commissioning, or any join here; that is
-> the Break-the-crypto and Attack controls (/RFSAM/controls/rfsam-thread-cr-01).
+> the Break-the-crypto and Attack controls (/controls/rfsam-thread-cr-01).
 
 1. **Classify the technology and ecosystem from OSINT (no RF).** From the label, the Matter
    logo, the FCC ID (and its published internal photos), and the product documentation,

@@ -204,7 +204,7 @@ Encryption in TIA-102 is optional and applied per-talkgroup, with DES-OFB (legac
 
 7. Record the encryption posture per talkgroup. From the metadata in steps 4 to 6, note for each observed talkgroup whether it ran clear, DES-OFB or AES-256, and whether any talkgroup that should be protected was ever seen in the clear. This is read entirely from cleartext flags; nothing is decrypted.
 
-8. Compile the system profile. Produce one record per system: band and channel plan; conventional or trunked; Phase 1 or Phase 2; control-channel frequency (if trunked); NAC (conventional) and WACN/System ID/RFSS/site (trunked); the talkgroup and unit-ID inventory; and the per-talkgroup encryption posture. Optionally archive the raw control-channel I/Q for offline re-analysis (RFSAM-RES-01). This profile is the input every later P25 control (/RFSAM/controls/) depends on.
+8. Compile the system profile. Produce one record per system: band and channel plan; conventional or trunked; Phase 1 or Phase 2; control-channel frequency (if trunked); NAC (conventional) and WACN/System ID/RFSS/site (trunked); the talkgroup and unit-ID inventory; and the per-talkgroup encryption posture. Optionally archive the raw control-channel I/Q for offline re-analysis (RFSAM-RES-01). This profile is the input every later P25 control (/controls/) depends on.
 
 ## Field case
 
