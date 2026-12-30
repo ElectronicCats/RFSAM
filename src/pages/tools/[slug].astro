@@ -41,7 +41,7 @@ const protoName = (pid) => protocols.find((p) => p.id === pid)?.name ?? pid;
 ---
 <BaseLayout title={tool.name}>
   <div class="container" style="max-width:760px">
-    <div class="mono" style="font-size:11px;color:var(--mut2)"><a href="/RFSAM/tools">Tools</a> / {tool.name}</div>
+    <div class="mono" style="font-size:11px;color:var(--mut2)"><a href="/tools">Tools</a> / {tool.name}</div>
     <div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
       <h1 style="font-size:32px">{tool.name}</h1>
       <span class="mono" style={`font-size:10px;letter-spacing:.08em;color:${typeColor};border:1px solid ${typeColor};border-radius:3px;padding:2px 7px`}>{tool.type.toUpperCase()}</span>
@@ -61,7 +61,7 @@ const protoName = (pid) => protocols.find((p) => p.id === pid)?.name ?? pid;
     {tool.statusNote && (
       <p style="font-size:13px;color:var(--mut);line-height:1.6;margin-top:14px;border-left:2px solid var(--line2);padding-left:12px">
         {tool.statusNote}
-        {successor && <> See instead: <a href={`/RFSAM/tools/${tool.successor}`} style="color:var(--amber)">{successor.name}</a>.</>}
+        {successor && <> See instead: <a href={`/tools/${tool.successor}`} style="color:var(--amber)">{successor.name}</a>.</>}
         {tool.statusSource && <> <a href={tool.statusSource} target="_blank" rel="noopener" style="color:var(--amber)">Source</a></>}
         {tool.statusChecked && <span class="mono" style="color:var(--mut2);font-size:11px"> · checked {tool.statusChecked.toISOString().slice(0, 10)}</span>}
       </p>
@@ -81,7 +81,7 @@ const protoName = (pid) => protocols.find((p) => p.id === pid)?.name ?? pid;
         <h2 class="mono" style="font-size:12px;letter-spacing:.14em;color:var(--mut2);margin-top:32px">USED IN THE WAYFINDER</h2>
         <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
           {usedIn.map(({ proto, layer }) => (
-            <a href={`/RFSAM/wayfinder/${proto.toLowerCase()}`} class="mono" style="font-size:11px;color:var(--cyan);border:1px solid var(--line);border-radius:4px;padding:3px 9px">{protoName(proto)} · {layer}</a>
+            <a href={`/wayfinder/${proto.toLowerCase()}`} class="mono" style="font-size:11px;color:var(--cyan);border:1px solid var(--line);border-radius:4px;padding:3px 9px">{protoName(proto)} · {layer}</a>
           ))}
         </div>
       </>
