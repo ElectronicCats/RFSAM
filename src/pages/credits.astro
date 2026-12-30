@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contributors } from '../data/contributors.js';
+const REPO = 'https://github.com/ElectronicCats/RFSAM';
+---
+<BaseLayout title="Credits">
+  <div class="container">
+    <h1 style="font-size:34px">Credits</h1>
+    <p class="lead">
+      The people who have contributed to RFSAM on GitHub. To add a control, a tool or a fix,
+      see the <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>contributing guide</a>.
+    </p>
+    <div class="people">
+      {contributors.map((login) => (
+        <a class="person" href={`https://github.com/${login}`}>
+          <img src={`https://github.com/${login}.png?size=96`} alt="" width="48" height="48" loading="lazy" />
+          <span class="mono">@{login}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .lead { color: var(--mut); margin-top: 8px; max-width: 680px; line-height: 1.6; }
+  .lead a { color: var(--cyan); }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 24px; }
+  .person { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; }
+  .person:hover { border-color: var(--cyan); }
+  .person img { border-radius: 50%; background: var(--line); }
+  .person .mono { font-size: 13.5px; }
+</style>

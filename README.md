@@ -38,7 +38,7 @@ src/lib/taxonomy.js      layer/protocol ids and the control-id rule
 reference/               provenance: the original corpus and prototype
 ```
 
-The site is built with [Astro](https://astro.build) and deployed to GitHub Pages at **https://electroniccats.github.io/RFSAM/**.
+The site is built with [Astro](https://astro.build) and deployed to Firebase Hosting at **https://rfsam.org**.
 
 ## Running locally
 
