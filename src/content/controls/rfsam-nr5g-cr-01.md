@@ -24,7 +24,7 @@ intro: >-
   conceal the SUPI is built with real public-key concealment or with the null
   scheme that ships the identity in the clear. The active rogue-cell and
   identity-probing attacks that exploit these gaps live under
-  /RFSAM/controls/rfsam-nr5g-at-01; this control is the configuration audit.
+  /controls/rfsam-nr5g-at-01; this control is the configuration audit.
 prerequisites:
   hardware:
     - 'A test UE with a programmable/known test SIM (a Quectel RM500Q 5G modem or a lab handset exposing a Qualcomm DIAG port) for UE-side NAS/RRC capture; optionally a TX-capable SDR (USRP B210) for the authorised, RF-contained test-network step'
@@ -89,7 +89,7 @@ attacks:
       Read the SUPI protection scheme in the Registration Request / Identity
       Response and detect deployments that fall back to a cleartext SUPI; the
       active probing of a concealed SUCI is covered in
-      /RFSAM/controls/rfsam-nr5g-at-01.
+      /controls/rfsam-nr5g-at-01.
   - name: Algorithm bidding-down and 5G-AKA linkability
     refs:
       - ts33501
@@ -176,7 +176,7 @@ ciphering algorithm, 128-NEA1 is SNOW 3G based, 128-NEA2 is AES based and
 content in the clear, and NIA0 removes integrity protection. TS 33.501 restricts
 NIA0 to unauthenticated emergency use; any other selection, or a baseband that
 tolerates it, means signalling is accepted without an integrity check, which is
-the primitive a rogue gNB needs (see /RFSAM/controls/rfsam-nr5g-at-01).
+the primitive a rogue gNB needs (see /controls/rfsam-nr5g-at-01).
 
 5G changes two things relative to LTE that this control checks directly. First,
 the user plane can now be integrity protected: TS 33.501 defines a per-session
@@ -204,7 +204,7 @@ baseband for newer issues.
 > NIA0), the missing user-plane integrity policy, or the null-scheme SUCI
 > exposures; they are architectural and configuration driven, addressed through
 > core/gNB policy and USIM provisioning. Implementation CVEs for specific
-> basebands that mishandle these belong under /RFSAM/controls/rfsam-nr5g-ig-01
+> basebands that mishandle these belong under /controls/rfsam-nr5g-ig-01
 > and were not enumerated here.
 
 ## Procedure
@@ -324,7 +324,7 @@ Device / integrator: use a baseband that enforces the NIA0 restriction, rejectin
 null integrity for any non-emergency registration, that honours bidding-down
 detection, and that supports full-rate user-plane integrity so the network can
 require it. Keep basebands patched against implementation issues (see
-/RFSAM/controls/rfsam-nr5g-ig-01). Provision USIMs with Profile A or B
+/controls/rfsam-nr5g-ig-01). Provision USIMs with Profile A or B
 concealment, not the null scheme.
 
 Operator of the handset / defender: treat the cellular link as untrusted and
@@ -332,6 +332,6 @@ tunnel sensitive traffic end to end (TLS, DNS over HTTPS, VPN) so any residual
 ciphertext malleability or downgrade does not expose plaintext. Detect rogue cells
 and downgrade behaviour that would force these weak configurations with a
 control-plane monitor from the modem's own feed (see
-/RFSAM/controls/rfsam-nr5g-at-01), and be aware that 5G-AKA remains linkable, so
+/controls/rfsam-nr5g-at-01), and be aware that 5G-AKA remains linkable, so
 SUCI conceals the identity string but not necessarily the fact of a known
 subscriber's presence (basin2018, borgaonkar2019aka).

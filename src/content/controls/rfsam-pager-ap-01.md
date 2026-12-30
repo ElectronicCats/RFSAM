@@ -146,10 +146,10 @@ in cleartext [hilt2016healthcare]. That is why the assessment at this layer is
 about exposure rather than cryptanalysis. There is nothing to crack (the
 Cryptography-layer question does not apply to standard paging); the finding is
 what sensitive content is being broadcast and who can therefore read it. The
-companion link-layer decode (/RFSAM/controls/rfsam-pager-ll-01) produces the raw
+companion link-layer decode (/controls/rfsam-pager-ll-01) produces the raw
 pages; this control reads and classifies their content, and the forgeability of
 those same unauthenticated pages is assessed as a transmit test under
-/RFSAM/controls/rfsam-pager-at-01.
+/controls/rfsam-pager-at-01.
 
 The exposure is well documented. Trend Micro's healthcare study monitored paging
 traffic and found hospitals and clinics broadcasting patient names, diagnoses,
@@ -181,7 +181,7 @@ This control is LEGALLY SENSITIVE and is written as receive only. In many
 jurisdictions receiving a transmission is tolerated while decoding or divulging
 the content of other people's pages is an offence, so before decoding anything
 confirm (as an Instrument-Gathering step,
-/RFSAM/controls/rfsam-pager-ig-01) that the network is your own or explicitly
+/controls/rfsam-pager-ig-01) that the network is your own or explicitly
 authorised and that local law permits decoding. Do not log or repeat third-party
 page content. No transmitter is keyed anywhere in this control.
 
@@ -192,7 +192,7 @@ page content. No transmitter is keyed anywhere in this control.
 > decoding its content. Do not retain or repeat third-party message content.
 
 1. Confirm the channel, scheme and bit rate first (Instrument-Gathering,
-   /RFSAM/controls/rfsam-pager-ig-01). Paging is narrowband and cannot be
+   /controls/rfsam-pager-ig-01). Paging is narrowband and cannot be
    blind-scanned, so establish the paging frequency for the network from an
    allocation reference, then confirm activity on a waterfall (for example in
    gqrx or SDRangel): a paging transmitter shows as a steady narrowband carrier
@@ -287,7 +287,7 @@ radio [hilt2016healthcare][hilt2016industrial].
   bearer (for example encrypted smartphone alerting), and where paging must remain
   for coverage or reliability, minimise its payload to the non-sensitive minimum.
   Do not let a received page actuate anything on its own: a cleartext page is also
-  trivially forged (/RFSAM/controls/rfsam-pager-at-01), so downstream systems must
+  trivially forged (/controls/rfsam-pager-at-01), so downstream systems must
   not treat it as authoritative.
 
 - **Operator / asset owner:** inventory what your pages actually broadcast by

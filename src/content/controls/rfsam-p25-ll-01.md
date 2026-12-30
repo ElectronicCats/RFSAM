@@ -154,7 +154,7 @@ This is a passive, receive-only control. It recovers nothing secret and breaks n
 
 > Receive-only, authorised testing only. No transmitter is used anywhere in this control. Before you begin, confirm you have authorisation to monitor the target system and that decoding or recording it is lawful in your jurisdiction; restrict work to your own or test systems where you can. Do not divulge or republish others' traffic.
 
-1. Identify the system before decoding (see the P25 Identify-layer control, /RFSAM/controls/rfsam-p25-ig-01): the band and frequencies, conventional vs trunked, Phase 1 vs Phase 2, and the control-channel frequency for a trunked site. The decoder must be told the phase and the control-channel frequency; it will not infer them from a blind scan.
+1. Identify the system before decoding (see the P25 Identify-layer control, /controls/rfsam-p25-ig-01): the band and frequencies, conventional vs trunked, Phase 1 vs Phase 2, and the control-channel frequency for a trunked site. The decoder must be told the phase and the control-channel frequency; it will not infer them from a blind scan.
 
 2. Find the control channel on a waterfall. A trunked control channel is a continuous, unbroken digital carrier (a steady 9600-baud buzz on Phase 1) while voice channels key up and drop:
    ```bash

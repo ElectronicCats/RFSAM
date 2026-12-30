@@ -107,5 +107,34 @@
     "statusChecked": "2026-12-24",
     "statusNote": "Research artifact accompanying the NDSS 2023 paper; last commit 2023-03 (checked 2026-12-24). Not a maintained product.",
     "note": "The research release behind the Ruhr-University Bochum DJI DroneID work (NDSS 2023), the reference for the DJI DroneID analysis and the operator-location leakage finding (the beacon exposes the pilot's position). Use it to understand the beacon format and to reproduce the analysis under authorisation, not as a point-and-shoot exploit."
+  },
+  {
+    "slug": "usrp-b205mini",
+    "name": "USRP B205mini-i",
+    "vendor": "Ettus Research (NI)",
+    "type": "hardware",
+    "protocols": [
+      "Wide-band SDR"
+    ],
+    "spec": "56 MHz IBW, 70 MHz to 6 GHz",
+    "homepage": "https://www.ettus.com/all-products/usrp-b205mini-i/",
+    "software": [
+      "dronesecurity-rub"
+    ],
+    "note": "Ettus SDR built on the AD9364, covering 70 MHz to 6 GHz with up to 56 MHz of instantaneous bandwidth. It is the receiver the RUB DroneSecurity live receiver was tested with."
+  },
+  {
+    "slug": "android-phone",
+    "name": "Android phone",
+    "vendor": "Various",
+    "type": "hardware",
+    "protocols": [
+      "DRONE"
+    ],
+    "homepage": "https://github.com/opendroneid/receiver-android/blob/master/supported-smartphones.md",
+    "software": [
+      "opendroneid-receiver-android"
+    ],
+    "note": "A phone running the Open Drone ID receiver app. Remote ID is broadcast over Bluetooth 4 Legacy Advertising, Bluetooth 5 Long Range, Wi-Fi Beacon and Wi-Fi NAN; the Open Drone ID project keeps a list of the smartphones it has tested for receiving them, so check your model there."
   }
 ]

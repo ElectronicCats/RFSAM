@@ -243,7 +243,7 @@ The reason this inventory is worth doing, and the reason it stays receive-only, 
 
    Expected: JAERO locks the carrier and reports whether it is Classic Aero (satellite-borne ACARS) or STD-C (EGC SafetyNET / FleetNET); SatDump's STD-C pipeline is an alternative for the maritime side. Record the service identified, not the message content of other parties.
 
-5. Record the inventory. For every signal observed, note: system (Iridium / Inmarsat), service (voice / paging / SBD, or Classic Aero / STD-C / AERO), the frequency and whether a carrier is present or bursty, the antenna and geometry used, and whether the service appears encrypted or in clear. Cross-reference the ACARS message format with the terrestrial VHF side only for correlation, never as the satellite decoder [acarsdec]. This inventory is the IG deliverable that scopes the downstream confidentiality controls on /RFSAM/wayfinder/satcom.
+5. Record the inventory. For every signal observed, note: system (Iridium / Inmarsat), service (voice / paging / SBD, or Classic Aero / STD-C / AERO), the frequency and whether a carrier is present or bursty, the antenna and geometry used, and whether the service appears encrypted or in clear. Cross-reference the ACARS message format with the terrestrial VHF side only for correlation, never as the satellite decoder [acarsdec]. This inventory is the IG deliverable that scopes the downstream confidentiality controls on /wayfinder/satcom.
 
    Expected: a per-signal table (system, service, frequency, carrier type, antenna/geometry, clear vs encrypted) plus the recorded legal posture, which is the input to any later decode or confidentiality assessment.
 

@@ -4,7 +4,7 @@ Guidance for coding agents (Claude Code, Codex, Cursor and similar) working in t
 
 ## What this is
 
-RFSAM (Radio Frequency Security Assessment Methodology) is a content-first Astro 5 static site, deployed to GitHub Pages at https://electroniccats.github.io/RFSAM/. Most work here is authoring or correcting Markdown content and data files, not application code. The methodology content is CC BY-SA 4.0.
+RFSAM (Radio Frequency Security Assessment Methodology) is a content-first Astro 5 static site, deployed to Firebase Hosting at https://rfsam.org. Most work here is authoring or correcting Markdown content and data files, not application code. The methodology content is CC BY-SA 4.0.
 
 ## Commands
 
@@ -74,4 +74,4 @@ Read the relevant guide before writing content: `CONTROLS-AUTHORING.md` (control
 
 ## Site code notes
 
-The site is served under the `/RFSAM` base path (`astro.config.mjs`), and internal links are written with a literal `/RFSAM/` prefix in components, pages and Markdown bodies (e.g. `/RFSAM/controls/rfsam-ble-at-01`). A bare `/controls/...` link will 404 on the deployed site.
+The site is served from the root of https://rfsam.org with no base path (`astro.config.mjs`), and internal links are root-relative in components, pages and Markdown bodies (e.g. `/controls/rfsam-ble-at-01`). The old `/RFSAM/` prefix from the GitHub Pages deployment 404s; `npm run validate` rejects it in control bodies.

@@ -144,7 +144,7 @@ lastResearched: 2026-12-25
 
 ## Mechanism
 
-DMR is a two-slot TDMA land mobile radio standard (ETSI TS 102 361-1): a 12.5 kHz 4FSK carrier at 4800 symbols/s carries two alternating timeslots, and voice is the AMBE+2 vocoder [etsi_ts_102_361_1]. Encryption is not mandatory and radios are not authenticated, so the first and most important cryptographic fact is structural: the source and destination radio IDs, the talkgroup, the color code and the CSBK / embedded Link Control signalling are sent in the clear regardless of any voice privacy, and the sibling Information-gathering and Link-layer controls (see /RFSAM/wayfinder/dmr) read them with no key at all [etsi_ts_102_361_1]. Whatever a deployment thinks it is hiding, the who-talks-to-whom map is not hidden.
+DMR is a two-slot TDMA land mobile radio standard (ETSI TS 102 361-1): a 12.5 kHz 4FSK carrier at 4800 symbols/s carries two alternating timeslots, and voice is the AMBE+2 vocoder [etsi_ts_102_361_1]. Encryption is not mandatory and radios are not authenticated, so the first and most important cryptographic fact is structural: the source and destination radio IDs, the talkgroup, the color code and the CSBK / embedded Link Control signalling are sent in the clear regardless of any voice privacy, and the sibling Information-gathering and Link-layer controls (see /wayfinder/dmr) read them with no key at all [etsi_ts_102_361_1]. Whatever a deployment thinks it is hiding, the who-talks-to-whom map is not hidden.
 
 Optional payload confidentiality comes in three strengths, and classifying which one is in use is the point of this control.
 
@@ -162,7 +162,7 @@ How you classify the mode is itself cleartext. The PI header and the Link Contro
 
 > Authorised-testing framing. Steps 1 to 3 (receive, confirm the carrier, read the clear signalling and the privacy/algorithm identifiers) are passive reception and classification. Steps 4 and 5 (read a codeplug key, apply a key to decode the payload) touch radios and traffic you must own or be explicitly authorised to test; descrambling or decoding others' traffic, and monitoring or divulging it, can be illegal depending on jurisdiction. Work on your own system, test radios and captures.
 
-1. Confirm the carrier and the centre frequency. From the Identify and Spectrum steps for this protocol (see /RFSAM/wayfinder/dmr), point a spectrum viewer at the target and confirm a 12.5 kHz 4FSK DMR carrier with the two-slot TDMA pulsing, then note the exact centre. Optionally record raw I/Q for the record (RFSAM-RES-01).
+1. Confirm the carrier and the centre frequency. From the Identify and Spectrum steps for this protocol (see /wayfinder/dmr), point a spectrum viewer at the target and confirm a 12.5 kHz 4FSK DMR carrier with the two-slot TDMA pulsing, then note the exact centre. Optionally record raw I/Q for the record (RFSAM-RES-01).
    ```bash
    gqrx
    ```
