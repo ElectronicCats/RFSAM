@@ -27,6 +27,7 @@ h1,h2,h3 { font-family:var(--disp); letter-spacing:-.01em; }
 .topnav { position:sticky; top:0; z-index:30; display:flex; gap:22px; align-items:center;
   background:rgba(10,17,25,.86); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); padding:14px 24px; }
 .topnav .brand { font-family:var(--disp); font-weight:700; font-size:18px; }
+.topnav .brand img { display:block; height:32px; width:auto; }
 .topnav a.nav { font-family:var(--mono); font-size:12px; color:var(--mut); letter-spacing:.04em; }
 .topnav a.nav:hover { color:var(--ink); }
 .topnav a.nav[aria-current="page"] { color:var(--orange); }
