@@ -10,6 +10,7 @@ import { toolchains } from '../data/toolchains.js';
 const controls = await getCollection('controls');
 const countFor = (pid) => controls.filter((c) => c.data.protocol === pid).length;
 const techCount = Object.values(toolchains).filter((t) => t.status === 'complete').length;
+const REPO = 'https://github.com/ElectronicCats/RFSAM';
 
 const sections = [
   {
@@ -67,6 +68,21 @@ const sections = [
         );
       })}
     </div>
+
+    <h2 class="mono section-h">USE IT WITH AI</h2>
+    <p class="lede">RFSAM is published in a form that AI assistants and agents can read directly, and the repository ships a skill for running an audit with one.</p>
+    <div class="sections">
+      <div class="scard ai">
+        <div class="mono tag">FOR ASSISTANTS AND AGENTS</div>
+        <div class="nm">Machine-readable RFSAM</div>
+        <p>Point an assistant at <a href="/llms.txt" class="mono">rfsam.org/llms.txt</a>. It explains how RFSAM is organised and links every control as plain Markdown. <a href="/llms-full.txt" class="mono">/llms-full.txt</a> is all the controls in one file, and <a href="/controls.json" class="mono">/controls.json</a> is the same index as structured data.</p>
+      </div>
+      <div class="scard ai">
+        <div class="mono tag">THE SKILL</div>
+        <div class="nm">RFSAM agent skill</div>
+        <p>A skill that lets an AI agent work through an RFSAM audit with you. It asks for authorisation and a working mode before any step that transmits, follows the descent for each protocol, and records findings with their evidence. It is a folder with a <span class="mono">SKILL.md</span>, in the Agent Skills format: copy <a href={`${REPO}/tree/main/Skill`} class="mono">Skill/</a> from the repository into your agent's skills directory and name the folder <span class="mono">rfsam</span>.</p>
+      </div>
+    </div>
   </div>
 
   <style>
@@ -91,6 +107,9 @@ const sections = [
     .scard .arr { color: var(--orange); transition: transform .15s; }
     .scard:hover .arr { transform: translateX(3px); }
     .scard p { font-size: 13.5px; color: var(--mut); line-height: 1.6; margin-top: 8px; }
+    .scard.ai:hover { border-color: var(--line); background: var(--panel); }
+    .scard.ai p a { color: var(--cyan); }
+    .scard.ai p .mono { font-size: 12.5px; }
     .techs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
     .tcard { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; transition: border-color .15s; }
     .tcard:hover { border-color: var(--line2); }

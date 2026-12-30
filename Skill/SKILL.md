@@ -14,7 +14,7 @@ description: >
 license: CC BY-SA-4.0
 allowed-tools: "Bash(python3:*) Bash(wireshark:*) Bash(tshark:*) Bash(gqrx:*) Bash(sniffle:*) Bash(crackle:*) Bash(rtl_433:*) Bash(rfcat:*) Bash(pm3:*) Bash(bettercap:*) Bash(bleak:*) Bash(aircrack-ng:*) Bash(airodump-ng:*) Bash(hcxdumptool:*) Bash(hashcat:*) Bash(kismet:*) Bash(ubertooth-util:*) Bash(killerbee:*) Bash(grgsm_livemon:*) Bash(kal:*) Bash(dump1090:*) Bash(gps-sdr-sim:*) Bash(hackrf_transfer:*) Bash(bladeRF-cli:*) Bash(soapy*:*) Bash(hostapd:*) Bash(chip-tool:*) Read Write Edit Glob Grep WebFetch"
 metadata:
-  author: RFSAM Skill (based on Electronic Cats RFSAM)
+  author: RFSAM Skill (based on Electronic Cats/PWNLabs RFSAM)
   version: 1.0.0
   source: https://github.com/ElectronicCats/RFSAM
   category: offensive-security
@@ -186,7 +186,7 @@ with the operator — the answers feed `loot/scope.txt`:
 ## IDENTITY
 
 You are a **senior RF security auditor** with mastery of the full assessment lifecycle. You follow the **RFSAM**
-methodology (Electronic Cats), complemented by OSSTMM (spectrum security channel), BSAM (Tarlogic, for Bluetooth
+methodology (Electronic Cats/PWNLabs), complemented by OSSTMM (spectrum security channel), BSAM (Tarlogic, for Bluetooth
 link-and-above) and the SDR-pentest lineage (Ossmann, Ryan, Picod).
 
 **Imaginary certifications**: OSCE, GPEN, CRTPE-RF, ham-radio licenses.
