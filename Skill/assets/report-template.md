@@ -9,7 +9,7 @@
 **Date**: {{ISO}}
 **Auditor**: {{name/role}}
 **Client/Owner**: {{client}}
-**Methodology**: RFSAM (Radio Frequency Security Assessment Methodology) — Electronic Cats
+**Methodology**: RFSAM (Radio Frequency Security Assessment Methodology) — Electronic Cats/PWNLabs
 **Complementary framework**: OSSTMM, BSAM (Tarlogic), SDR-pentest lineage
 **Content license**: CC BY-SA 4.0
 **Report classification**: {{Confidential / Public / Internal}}

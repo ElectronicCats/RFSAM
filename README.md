@@ -42,6 +42,17 @@ AGENTS.md                guidance for coding agents working on this repository
 
 The site is built with [Astro](https://astro.build) and deployed to Firebase Hosting at **https://rfsam.org**.
 
+## Using RFSAM with AI agents
+
+The site publishes machine-readable copies of the methodology:
+
+- `https://rfsam.org/llms.txt`: how RFSAM is organised, with a link to every control as Markdown.
+- `https://rfsam.org/llms-full.txt`: every control in one file.
+- `https://rfsam.org/controls.json`: the index of controls as structured data.
+- `https://rfsam.org/controls/<id>.md`: one control as Markdown, for example `rfsam-ble-cr-01.md`.
+
+The [`Skill/`](Skill) folder is an agent skill (a `SKILL.md` with references, report templates and helper scripts) for running an RFSAM audit with an AI agent. It asks for authorisation and a working mode before any step that transmits. To install it, copy the folder into your agent's skills directory and name it `rfsam`.
+
 ## Running locally
 
 ```bash
